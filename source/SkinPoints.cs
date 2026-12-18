@@ -30,7 +30,6 @@ public sealed partial class Plugin {
         public int MainBone = -1;                // the patch of skin it's in (into SkinCloud.Patches) - set with them
         public bool OwnSkin;                     // the body's or face's own skin (its skin material) - not something worn over it
         public int Model;                        // which piece it's from - one mesh of one model file (worn: the same piece again, or not)
-        public bool Hidden;                      // that mesh isn't drawn at all (every piece of it hidden by an attribute - partial undress)
     }
 
     /// <summary>The zones a hand just rests on (the skin's other parts can't be grabbed at all).</summary>
@@ -65,7 +64,7 @@ public sealed partial class Plugin {
         public readonly Dictionary<string, (Vector3 At, Quaternion Turn, Vector3 Scale)> Rest = new();   // every skeleton bone
         public readonly List<SkinVertex> Vertices = new();
         public readonly int Read = System.Threading.Interlocked.Increment(ref skinReads);   // (which reading this is - a new one, a new outfit)
-        // (where anything worn sits on the body at rest - every drawn worn mesh's points, before the skin's thinned out, by
+        // (where anything worn sits on the body at rest - every worn mesh's points, before the skin's thinned out, by
         // centimetre cube: which pieces (SkinVertex.Model) are there - a top over the skin, even one the thinning left out
         // of Vertices)
         public readonly Dictionary<long, int[]> Worn = new();
@@ -354,6 +353,7 @@ public sealed partial class Plugin {
                 var skinMeshes = mdl.Meshes.FindAll(m => !IsEyesOrMouth(m.Material));
                 for(var meshNo = 0; meshNo < skinMeshes.Count; meshNo++) {
                     var mesh = skinMeshes[meshNo];
+                    if(mesh.Hidden) continue;   // (none of it drawn - every piece hidden by an attribute, as partial undress does: not on the body now)
                     // each mesh on its own (a model can hold the body and an accessory - a chain, a piercing - side by side)
                     var group = $"{file}#{meshNo}";
                     groupNames[group] = $"{Path.GetFileName(file)} mesh {meshNo}{(mesh.Material.Length > 0 ? $" ({Path.GetFileName(mesh.Material)})" : string.Empty)}";
@@ -442,7 +442,7 @@ public sealed partial class Plugin {
                         // (skin to rest a hand on: which touch zone it's in - by the bone it follows most)
                         var area = kind is ZoneKind.Body or ZoneKind.Skin && top >= 0
                             ? AreaOf(mesh.Bones[slots[top]], facing.LengthSquared() > 1e-8f ? facing : normal, hairMesh) : TouchArea.None;
-                        list.Add(new SkinVertex { Rest = pos, RestNormal = facing, Bones = used.ToArray(), Weights = ws.ToArray(), Kind = kind.Value, PartBone = partBone, Area = area, OwnSkin = ownSkin, Model = model, Hidden = mesh.Hidden });
+                        list.Add(new SkinVertex { Rest = pos, RestNormal = facing, Bones = used.ToArray(), Weights = ws.ToArray(), Kind = kind.Value, PartBone = partBone, Area = area, OwnSkin = ownSkin, Model = model });
                         counts[kind.Value] = counts.GetValueOrDefault(kind.Value) + 1;
                     }
                 }
@@ -495,12 +495,11 @@ public sealed partial class Plugin {
             }
             var onePiece = new Dictionary<int, int[]>();   // (each piece's [piece], shared by all the cubes only it is in)
             foreach(var (kind, byFile) in found) {
-                // (what's worn over the body, from every model - drawn: not a piece partial undress took off; not hair, ears,
-                // a tail or a penis: they aren't worn over it)
+                // (what's worn over the body, from every model - not hair, ears, a tail or a penis: they aren't worn over it)
                 if(kind is not (ZoneKind.Ears or ZoneKind.Tail or ZoneKind.Penis or ZoneKind.Balls))
                     foreach(var list in byFile.Values)
                         foreach(var v in list) {
-                            if(v.OwnSkin || v.Hidden || v.Area == TouchArea.Hair) continue;
+                            if(v.OwnSkin || v.Area == TouchArea.Hair) continue;
                             var cube = CubeKey(v.Rest, 0.01f);
                             if(!cloud.Worn.TryGetValue(cube, out var pieces)) cloud.Worn[cube] = onePiece.TryGetValue(v.Model, out var one) ? one : onePiece[v.Model] = [v.Model];
                             else if(Array.IndexOf(pieces, v.Model) < 0) cloud.Worn[cube] = [.. pieces, v.Model];
@@ -1463,8 +1462,22 @@ public sealed partial class Plugin {
     /// material, even in the same model. Ears, tails and hair have their own letters (z, t, h): not this.</summary>
     private static bool IsSkinMaterial(string material) => SkinMaterial.IsMatch(material) || FaceSkinMaterial.IsMatch(material);
 
-    /// <summary>Which reading of someone's skin is the one now (SkinCloud.Read - 0: none) - for what lands on it.</summary>
-    private int SkinReadOf(nint actor) => skins.TryGetValue(actor, out var cloud) ? cloud.Read : 0;
+    /// <summary>Where a point of a reading of someone's skin sits on their body at rest - for cum still on it to be put
+    /// back after the body's read again (not Known: that reading's gone).</summary>
+    private KeptAnchor SkinAnchorOf(nint actor, int read, int vertex) =>
+        skins.TryGetValue(actor, out var cloud) && cloud.Done && cloud.Read == read ? KeptAnchorOf(cloud, vertex) : default;
+
+    /// <summary>(The bone update) a point of cum still on someone's skin (not kept yet), their body read again since:
+    /// put on the new reading from where it sat at rest. False: no place on it (nothing that near, or something worn
+    /// over it now) - let it go. True with nothing changed: the same reading, or none to put it on yet.</summary>
+    private bool SkinPointStill(nint actor, ref int read, ref int vertex, ref int[] around, KeptAnchor anchor) {
+        // (no reading of it at all - gone, or just being swapped for a new one - or not read yet: as it was)
+        if(!skins.TryGetValue(actor, out var cloud) || !cloud.Done || cloud.Read == read || cloud.Vertices.Count == 0 || cloud.RestGrid == null) return true;
+        vertex = KeptPlace(cloud, anchor, out _);
+        around = SkinAround(cloud, vertex);
+        read = cloud.Read;
+        return vertex >= 0;
+    }
 
     /// <summary>A nail material (long nails, claws): on the finger, but not its skin.</summary>
     private static bool IsNailMaterial(string material) {

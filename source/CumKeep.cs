@@ -190,13 +190,13 @@ public sealed partial class Plugin {
         var b = new KeptBlob {
             Look = CumLookOf(p.From), Shooter = ShooterOf(p.From), Where = p.At,
             OnSkin = true, Vertex = p.OnVertex, Around = p.OnAround, Lay = p.OnLay, Size = p.Size, Streak = p.Streak, Points = cloud.Vertices.Count,
-            Anchor = KeptAnchorOf(cloud, p.OnVertex), Read = cloud.Read, Race = cloud.Race,
+            Anchor = p.OnAnchor.Known ? p.OnAnchor : KeptAnchorOf(cloud, p.OnVertex), Read = cloud.Read, Race = cloud.Race,
         };
         if(behind != null && p.Strand >= 0 && behind.Strand == p.Strand && behind.OnActor == p.OnActor && behind.OnVertex >= 0 &&
            behind.OnRead == cloud.Read && (behind.Stage is 4 or 5 || behind is { Stage: 6, WasStage: 4 })) {
             b.BehindVertex = behind.OnVertex;
             b.BehindAround = behind.OnAround;
-            b.BehindAnchor = KeptAnchorOf(cloud, behind.OnVertex);
+            b.BehindAnchor = behind.OnAnchor.Known ? behind.OnAnchor : KeptAnchorOf(cloud, behind.OnVertex);
         }
         var key = $"b{owner}";
         KeptGroupFor(key, owner, p.At).Blobs.Add(b);
@@ -214,7 +214,8 @@ public sealed partial class Plugin {
         for(var i = 0; i <= last; i++) if(s.P[i].State == 2 && s.P[i].Actor != 0) { body = s.P[i].Actor; break; }
         var owner = body != 0 ? KeptOwnerOf(body) : 0;
         SkinCloud? cloud = null;
-        if(body != 0 && (!skins.TryGetValue(body, out cloud) || !cloud.Done)) { body = 0; owner = 0; }
+        if(body != 0 && skins.TryGetValue(body, out cloud) && !cloud.Done) return;   // (being read again right now: its points mean nothing - not kept)
+        if(body != 0 && cloud == null) { body = 0; owner = 0; }
         // (the body read again since a point of it landed: that point is a number in the reading before - not kept)
         if(body != 0) for(var i = 0; i <= last; i++) if(s.P[i].State == 2 && s.P[i].Actor == body && s.P[i].Read != cloud!.Read) return;
         var hasRoot = false;
@@ -226,7 +227,7 @@ public sealed partial class Plugin {
             var p = s.P[i];
             var kp = new KeptPoint { Width = p.Width, Normal = p.Normal, At = p.At, State = 3 };
             if(p.State == 2 && p.Actor == body && body != 0) {
-                kp.State = 2; kp.Vertex = p.Vertex; kp.Around = p.Around; kp.Anchor = KeptAnchorOf(cloud!, p.Vertex);
+                kp.State = 2; kp.Vertex = p.Vertex; kp.Around = p.Around; kp.Anchor = p.Anchor.Known ? p.Anchor : KeptAnchorOf(cloud!, p.Vertex);
             } else if(p.State == 1 && hasRoot) {
                 // (hanging: off the nearest point that's on this skin)
                 var from = -1;
@@ -252,7 +253,7 @@ public sealed partial class Plugin {
     //  - the skin itself: on skin again, never on anything worn - a top put on over it (its skin under it not drawn, so
     //    not read - or read, but with the top right over it) hides it; the top off again, it's back. What was already
     //    worn right there when it was kept (a neckline, a strap beside it) doesn't;
-    //  - something worn: only on that same piece again, about where it was - and only while it's drawn.
+    //  - something worn: only on that same piece again, about where it was.
     // Nothing that near, or another race: hidden, and tried again at the next reading - always from where it first sat,
     // never from a point it was moved to. A body without a game id of its own isn't moved at all (KeptOwnBody).
 
@@ -296,7 +297,7 @@ public sealed partial class Plugin {
         var found = -1;
         foreach(var i in RestNear(cloud, anchor.Rest)) {
             var v = cloud.Vertices[i];
-            if(v.Hidden || v.OwnSkin != anchor.OwnSkin || (!anchor.OwnSkin && v.Model != anchor.Model) || !CumSticksTo(cloud, v)) continue;
+            if(v.OwnSkin != anchor.OwnSkin || (!anchor.OwnSkin && v.Model != anchor.Model) || !CumSticksTo(cloud, v)) continue;
             if(anchor.Normal != Vector3.Zero && Vector3.Dot(SafeNormal(v.RestNormal, anchor.Normal), anchor.Normal) < 0.3f) continue;
             var d = Vector3.DistanceSquared(v.Rest, anchor.Rest);
             if(d < best) { best = d; found = i; }
@@ -305,14 +306,20 @@ public sealed partial class Plugin {
         return found;
     }
 
-    /// <summary>The worn pieces right in front of a spot of skin at rest: out along its facing (to 2.5 cm), within a
-    /// centimetre or so of that line - null: none.</summary>
+    /// <summary>The worn pieces right in front of a spot of skin at rest: out along its facing (to 2.5 cm), and a little
+    /// to each side of that line - a garment's points can be a couple of centimetres apart, none of them right on it -
+    /// null: none.</summary>
     private static int[]? KeptWornAlong(SkinCloud cloud, Vector3 rest, Vector3 normal) {
         if(normal == Vector3.Zero) return null;
+        var side = SafeNormal(Vector3.Cross(normal, MathF.Abs(normal.Y) < 0.9f ? Vector3.UnitY : Vector3.UnitX), Vector3.UnitX) * 0.007f;
+        var side2 = Vector3.Cross(normal, side);   // (as long: the facing's one long, square to it)
         List<int>? found = null;
-        for(var t = 0.002f; t <= 0.025f; t += 0.004f)
-            if(cloud.Worn.TryGetValue(CubeKey(rest + normal * t, 0.01f), out var pieces))
-                foreach(var piece in pieces) if(!(found ??= new()).Contains(piece)) found.Add(piece);
+        for(var t = 0.003f; t <= 0.025f; t += 0.006f)
+            for(var k = 0; k < 5; k++) {
+                var off = k switch { 1 => side, 2 => -side, 3 => side2, 4 => -side2, _ => Vector3.Zero };
+                if(cloud.Worn.TryGetValue(CubeKey(rest + normal * t + off, 0.01f), out var pieces))
+                    foreach(var piece in pieces) if(!(found ??= new()).Contains(piece)) found.Add(piece);
+            }
         return found?.ToArray();
     }
 
@@ -366,6 +373,15 @@ public sealed partial class Plugin {
         s.Points = cloud.Vertices.Count;   // (still on a body: never 0 - that's a strand on the floor)
         if(all) keptBack++; else if(anyWornOver) keptWornOver++; else keptNothingNear++;
         return all;
+    }
+
+    /// <summary>Kept cum that found no place on the reading of its body that's the one now (something worn over it,
+    /// nothing near): hidden till the next reading - it takes no stand-in meanwhile.</summary>
+    private bool KeptHiddenNow(nint body, int read) => skins.TryGetValue(body, out var cloud) && cloud.Done && cloud.Read == read;
+
+    private static bool KeptStrandLost(KeptStrand s) {
+        foreach(var p in s.P) if(p.State == 2 && p.Vertex < 0) return true;
+        return false;
     }
 
     /// <summary>(The bone update, each frame first) a new frame's lookups - and, logging on, what a reading put back, once
@@ -492,10 +508,12 @@ public sealed partial class Plugin {
                 bodiesNow.Add(body);
             }
             foreach(var b in g.Blobs) {
+                if(b.OnSkin && b.Vertex < 0 && KeptHiddenNow(body, b.Read)) { b.Shown = false; continue; }   // (no place on this reading: no stand-in)
                 var far = Vector3.Distance(camera, b.OnSkin ? bodyAt : b.Centre);
                 if(far < KeptShowWithin || (far < KeptHideBeyond && b.Shown)) { b.Shown = true; blobsNear.Add((g, b, body, far)); } else b.Shown = false;
             }
             foreach(var k in g.Strands) {
+                if(k.Points != 0 && KeptStrandLost(k) && KeptHiddenNow(body, k.Read)) { k.Shown = false; continue; }
                 var far = Vector3.Distance(camera, k.Points != 0 ? bodyAt : k.P[0].At);
                 if(far < KeptShowWithin || (far < KeptHideBeyond && k.Shown)) { k.Shown = true; strandsNear.Add((g, k, body, far)); } else k.Shown = false;
             }

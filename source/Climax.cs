@@ -82,7 +82,8 @@ public sealed partial class Plugin {
         public int WasStage;           // (kept: where it was - 2 the floor, 4 skin - for the one ahead of it to line up to)
         public nint OnActor;           // (on skin: whose, which of their skin points - and which way it lies, their model space)
         public int OnVertex = -1;
-        public int OnRead;             // (the skin's reading that point is a number in - read again since: it means nothing)
+        public int OnRead;             // (the skin's reading that point is a number in - read again since: put back by OnAnchor)
+        public KeptAnchor OnAnchor;    // (where it landed on the body at rest - CumKeep.cs)
         public int[] OnAround = Array.Empty<int>();   // (the skin points round it - their facing averaged: the skin's lie there, not one point's)
         public Vector3 OnLay;
         public Vector3 At, Speed, Lay;   // (Lay: which way it was going as it landed - a strand's piece lands as a streak)
@@ -601,6 +602,7 @@ public sealed partial class Plugin {
                             CumEyeHit(target, hitAt);
                             p.OnVertex = vertex;
                             p.OnRead = hitRead;
+                            p.OnAnchor = SkinAnchorOf(target, hitRead, vertex);
                             p.OnAround = SkinAround(target, vertex);
                             p.At = hitAt;
                             // (which way it lies: along the way it was going, flat to the skin - kept in their own space)
@@ -622,8 +624,8 @@ public sealed partial class Plugin {
                     break;
                 }
                 case 4: {
-                    // (the body read again since it landed - a new outfit: the point it's on means nothing now - let it go)
-                    if(p.OnRead != SkinReadOf(p.OnActor)) { p.Stage = 5; p.Since = now - 2; break; }
+                    // (the body read again since it landed - a new outfit: put back where it sat, or let go)
+                    if(!SkinPointStill(p.OnActor, ref p.OnRead, ref p.OnVertex, ref p.OnAround, p.OnAnchor)) { p.Stage = 5; p.Since = now - 2; break; }
                     // (on skin: going with it - a while, then fading off; staying: kept, once the one behind it's down too)
                     if(ShotOnSkin(p, out var skinAt, out _, out _)) p.At = skinAt;
                     var behind = p.Next >= 0 ? shotPieces[p.Next] : null;
@@ -635,7 +637,7 @@ public sealed partial class Plugin {
                     break;
                 }
                 case 5:
-                    if(p.OnRead == SkinReadOf(p.OnActor) && ShotOnSkin(p, out var fadingAt, out _, out _)) p.At = fadingAt;
+                    if(SkinPointStill(p.OnActor, ref p.OnRead, ref p.OnVertex, ref p.OnAround, p.OnAnchor) && ShotOnSkin(p, out var fadingAt, out _, out _)) p.At = fadingAt;
                     if(now - p.Since > 2) { p.Stage = 0; p.Strand = -1; p.Next = -1; p.OnActor = 0; p.OnVertex = -1; p.OnAround = Array.Empty<int>(); }
                     break;
                 case 2: {
@@ -770,7 +772,7 @@ public sealed partial class Plugin {
                     // surface at its edges - so it rests on the skin, not in it)
                     var halfWide = 0.005f * w;
                     var lift = 0.0012f + 0.005f * flat + halfWide * halfWide / (2f * 0.04f);
-                    if((behind is { Stage: 4 or 5 } || behind is { Stage: 6, WasStage: 4 }) && behind.OnActor == p.OnActor && behind.Strand == p.Strand && p.Strand >= 0 &&
+                    if((behind is { Stage: 4 or 5 } || behind is { Stage: 6, WasStage: 4 }) && behind.OnActor == p.OnActor && behind.OnRead == p.OnRead && behind.Strand == p.Strand && p.Strand >= 0 &&
                        ShotOnSkin(behind, out var behindAt, out var behindNormal, out _) && Vector3.Distance(behindAt, skinAt) is > 0.002f and < 0.06f) {
                         // (a line to the one behind: straight across, so lifted at its middle by how much the skin bulges
                         // between the two - from how far apart their facings are)

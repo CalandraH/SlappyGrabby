@@ -31,6 +31,7 @@ public sealed partial class Plugin {
         public nint Actor;
         public int Vertex = -1;
         public int Read;               // (on skin: the skin's reading that point is a number in)
+        public KeptAnchor Anchor;      // (...and where it landed on the body at rest - CumKeep.cs)
         public int[] Around = Array.Empty<int>();
     }
 
@@ -112,10 +113,14 @@ public sealed partial class Plugin {
             if(!s.On) continue;
             var age = now - s.Born;
             if(age > 11) { s.On = false; continue; }
-            // (a body under it read again since a point of it landed - a new outfit: those points mean nothing now - gone)
-            var stale = false;
-            for(var i = 0; i < s.Count && !stale; i++) stale = s.P[i].State == 2 && s.P[i].Read != SkinReadOf(s.P[i].Actor);
-            if(stale) { s.On = false; continue; }
+            // (a body under it read again since a point of it landed - a new outfit: those points put back where they
+            // sat - one with no place on it, and the strand's let go)
+            var lost = false;
+            for(var i = 0; i < s.Count && !lost; i++) {
+                var q = s.P[i];
+                if(q.State == 2) lost = !SkinPointStill(q.Actor, ref q.Read, ref q.Vertex, ref q.Around, q.Anchor);
+            }
+            if(lost) { s.On = false; continue; }
             // (staying: kept once it's all down - or, still hanging somewhere, after a while)
             if(CumStays && age > 3.5) {
                 var settled = true;
@@ -204,6 +209,7 @@ public sealed partial class Plugin {
                         CumEyeHit(target, hitAt);
                         p.Vertex = vertex;
                         p.Read = hitRead;
+                        p.Anchor = SkinAnchorOf(target, hitRead, vertex);
                         p.Around = SkinAround(target, vertex);
                         p.Normal = hitNormal;
                         p.At = hitAt + hitNormal * (StrandModelRadius * p.Width * 0.36f + 0.001f);
