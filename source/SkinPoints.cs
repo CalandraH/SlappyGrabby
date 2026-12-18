@@ -30,6 +30,7 @@ public sealed partial class Plugin {
         public int MainBone = -1;                // the patch of skin it's in (into SkinCloud.Patches) - set with them
         public bool OwnSkin;                     // the body's or face's own skin (its skin material) - not something worn over it
         public int Model;                        // which piece it's from - one mesh of one model file (worn: the same piece again, or not)
+        public bool Hidden;                      // that mesh isn't drawn at all (every piece of it hidden by an attribute - partial undress)
     }
 
     /// <summary>The zones a hand just rests on (the skin's other parts can't be grabbed at all).</summary>
@@ -64,9 +65,10 @@ public sealed partial class Plugin {
         public readonly Dictionary<string, (Vector3 At, Quaternion Turn, Vector3 Scale)> Rest = new();   // every skeleton bone
         public readonly List<SkinVertex> Vertices = new();
         public readonly int Read = System.Threading.Interlocked.Increment(ref skinReads);   // (which reading this is - a new one, a new outfit)
-        // (where anything worn sits on the body at rest - every worn mesh's points, before the skin's thinned out, by
-        // centimetre cube: a top over the skin there, even one the thinning left out of Vertices)
-        public readonly HashSet<long> Worn = new();
+        // (where anything worn sits on the body at rest - every drawn worn mesh's points, before the skin's thinned out, by
+        // centimetre cube: which pieces (SkinVertex.Model) are there - a top over the skin, even one the thinning left out
+        // of Vertices)
+        public readonly Dictionary<long, int[]> Worn = new();
         // (Vertices by RestGridSize cube at rest - made with them, so a look round a spot is a few cubes' points)
         public Dictionary<long, List<int>>? RestGrid;
         public readonly Dictionary<string, (uint Attributes, uint Shapes)> Masks = new();   // (each model's shapes / attributes on, as read)
@@ -440,7 +442,7 @@ public sealed partial class Plugin {
                         // (skin to rest a hand on: which touch zone it's in - by the bone it follows most)
                         var area = kind is ZoneKind.Body or ZoneKind.Skin && top >= 0
                             ? AreaOf(mesh.Bones[slots[top]], facing.LengthSquared() > 1e-8f ? facing : normal, hairMesh) : TouchArea.None;
-                        list.Add(new SkinVertex { Rest = pos, RestNormal = facing, Bones = used.ToArray(), Weights = ws.ToArray(), Kind = kind.Value, PartBone = partBone, Area = area, OwnSkin = ownSkin, Model = model });
+                        list.Add(new SkinVertex { Rest = pos, RestNormal = facing, Bones = used.ToArray(), Weights = ws.ToArray(), Kind = kind.Value, PartBone = partBone, Area = area, OwnSkin = ownSkin, Model = model, Hidden = mesh.Hidden });
                         counts[kind.Value] = counts.GetValueOrDefault(kind.Value) + 1;
                     }
                 }
@@ -492,11 +494,16 @@ public sealed partial class Plugin {
                 foreach(var file in new List<string>(thighFiles.Keys)) if(file != thighBest) thighFiles.Remove(file);
             }
             foreach(var (kind, byFile) in found) {
-                // (what's worn over the body, from every model - not hair, ears, a tail or a penis: they aren't worn over it)
+                // (what's worn over the body, from every model - drawn: not a piece partial undress took off; not hair, ears,
+                // a tail or a penis: they aren't worn over it)
                 if(kind is not (ZoneKind.Ears or ZoneKind.Tail or ZoneKind.Penis or ZoneKind.Balls))
                     foreach(var list in byFile.Values)
-                        foreach(var v in list)
-                            if(!v.OwnSkin && v.Area != TouchArea.Hair) cloud.Worn.Add(CubeKey(v.Rest, 0.01f));
+                        foreach(var v in list) {
+                            if(v.OwnSkin || v.Hidden || v.Area == TouchArea.Hair) continue;
+                            var cube = CubeKey(v.Rest, 0.01f);
+                            if(!cloud.Worn.TryGetValue(cube, out var pieces)) cloud.Worn[cube] = [v.Model];
+                            else if(Array.IndexOf(pieces, v.Model) < 0) cloud.Worn[cube] = [.. pieces, v.Model];
+                        }
                 // the model that covers the most of that part (by area: a detailed chain / piercing has lots of points
                 // but covers little - the body covers it all)
                 var cover = new Dictionary<string, int>();
@@ -1447,12 +1454,16 @@ public sealed partial class Plugin {
                     if(grid.TryGetValue(CubeKey(x + dx, y + dy, z + dz), out var cube)) foreach(var i in cube) yield return i;
     }
 
-    private static readonly System.Text.RegularExpressions.Regex SkinMaterialName = new(@"c\d{4}[bf]\d{4}", System.Text.RegularExpressions.RegexOptions.Compiled);
+    private static readonly System.Text.RegularExpressions.Regex FaceSkinMaterial =
+        new(@"mt_c\d{4}f\d{4}", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Compiled);
 
-    /// <summary>The body's or face's own skin material (mt_c0201b0001_a, a body mod's mt_c0201b0001_bibo, a face's
-    /// mt_c1801f0001_fac_a...) - not a worn piece's own material, even in the same model. Ears, tails and hair have
-    /// their own letters (z, t, h): not this.</summary>
-    private static bool IsSkinMaterial(string material) => SkinMaterialName.IsMatch(System.IO.Path.GetFileName(material).ToLowerInvariant());
+    /// <summary>The body's or face's own skin material - the body's as partial undress tells it (SkinMaterial:
+    /// mt_c0201b0001_a, a body mod's mt_c0201b0001_bibo...), and a face's (mt_c1801f0001_fac_a...) - not a worn piece's own
+    /// material, even in the same model. Ears, tails and hair have their own letters (z, t, h): not this.</summary>
+    private static bool IsSkinMaterial(string material) => SkinMaterial.IsMatch(material) || FaceSkinMaterial.IsMatch(material);
+
+    /// <summary>Which reading of someone's skin is the one now (SkinCloud.Read - 0: none) - for what lands on it.</summary>
+    private int SkinReadOf(nint actor) => skins.TryGetValue(actor, out var cloud) ? cloud.Read : 0;
 
     /// <summary>A nail material (long nails, claws): on the finger, but not its skin.</summary>
     private static bool IsNailMaterial(string material) {

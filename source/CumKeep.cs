@@ -185,14 +185,15 @@ public sealed partial class Plugin {
     /// <summary>A blob settled on someone's skin: kept by whose it is and which skin point.</summary>
     private bool KeepSkinBlob(ShotPiece p, ShotPiece? behind) {
         var owner = KeptOwnerOf(p.OnActor);
-        if(owner == 0 || !skins.TryGetValue(p.OnActor, out var cloud) || !cloud.Done) return false;
+        // (the body read again since it landed: its point is a number in the reading before - not kept)
+        if(owner == 0 || !skins.TryGetValue(p.OnActor, out var cloud) || !cloud.Done || p.OnRead != cloud.Read) return false;
         var b = new KeptBlob {
             Look = CumLookOf(p.From), Shooter = ShooterOf(p.From), Where = p.At,
             OnSkin = true, Vertex = p.OnVertex, Around = p.OnAround, Lay = p.OnLay, Size = p.Size, Streak = p.Streak, Points = cloud.Vertices.Count,
             Anchor = KeptAnchorOf(cloud, p.OnVertex), Read = cloud.Read, Race = cloud.Race,
         };
         if(behind != null && p.Strand >= 0 && behind.Strand == p.Strand && behind.OnActor == p.OnActor && behind.OnVertex >= 0 &&
-           (behind.Stage is 4 or 5 || behind is { Stage: 6, WasStage: 4 })) {
+           behind.OnRead == cloud.Read && (behind.Stage is 4 or 5 || behind is { Stage: 6, WasStage: 4 })) {
             b.BehindVertex = behind.OnVertex;
             b.BehindAround = behind.OnAround;
             b.BehindAnchor = KeptAnchorOf(cloud, behind.OnVertex);
@@ -214,6 +215,8 @@ public sealed partial class Plugin {
         var owner = body != 0 ? KeptOwnerOf(body) : 0;
         SkinCloud? cloud = null;
         if(body != 0 && (!skins.TryGetValue(body, out cloud) || !cloud.Done)) { body = 0; owner = 0; }
+        // (the body read again since a point of it landed: that point is a number in the reading before - not kept)
+        if(body != 0) for(var i = 0; i <= last; i++) if(s.P[i].State == 2 && s.P[i].Actor == body && s.P[i].Read != cloud!.Read) return;
         var hasRoot = false;
         var rootTurn = Quaternion.Identity;
         var size = 1f;
@@ -246,15 +249,17 @@ public sealed partial class Plugin {
     // ---- a body read again (a new outfit, even one piece of it): the points kept cum's on are numbers in the reading
     // before, and mean nothing in the new one. Each kept point is put back where it sat on the body at rest - the same in
     // any outfit - on the same kind of thing it was on:
-    //  - the skin itself: on skin again, never on anything worn - a top over it (its skin under it not drawn, so not read
-    //    - or read, but with the top right over it) hides it; the top off again, it's back;
-    //  - something worn: only on that same piece again, about where it was.
+    //  - the skin itself: on skin again, never on anything worn - a top put on over it (its skin under it not drawn, so
+    //    not read - or read, but with the top right over it) hides it; the top off again, it's back. What was already
+    //    worn right there when it was kept (a neckline, a strap beside it) doesn't;
+    //  - something worn: only on that same piece again, about where it was - and only while it's drawn.
     // Nothing that near, or another race: hidden, and tried again at the next reading - always from where it first sat,
-    // never from a point it was moved to.
+    // never from a point it was moved to. A body without a game id of its own isn't moved at all (KeptOwnBody).
 
     /// <summary>Where a kept point sat on the body at rest - its spot, its facing, whether that was the skin itself or
-    /// something worn, and which model it was in. Not Known: no such point.</summary>
-    private readonly record struct KeptAnchor(bool Known, Vector3 Rest, Vector3 Normal, bool OwnSkin, int Model);
+    /// something worn, which piece it was in, and (skin) the worn pieces already right in front of it then. Not Known:
+    /// no such point.</summary>
+    private readonly record struct KeptAnchor(bool Known, Vector3 Rest, Vector3 Normal, bool OwnSkin, int Model, int[]? WornThen);
 
     private const float KeptOnSkinMost = 0.02f;    // (m at rest: the skin's read a point every centimetre or so)
     private const float KeptOnWornMost = 0.015f;   // (m at rest: the same piece - the thinning may keep a point of it a little off)
@@ -267,7 +272,17 @@ public sealed partial class Plugin {
     private static KeptAnchor KeptAnchorOf(SkinCloud cloud, int vertex) {
         if(vertex < 0 || vertex >= cloud.Vertices.Count) return default;
         var v = cloud.Vertices[vertex];
-        return new KeptAnchor(true, v.Rest, SafeNormal(v.RestNormal, Vector3.Zero), v.OwnSkin, v.Model);
+        var normal = SafeNormal(v.RestNormal, Vector3.Zero);
+        return new KeptAnchor(true, v.Rest, normal, v.OwnSkin, v.Model, v.OwnSkin ? KeptWornAlong(cloud, v.Rest, normal) : null);
+    }
+
+    /// <summary>A body that's the same one in any outfit: one with a game id of its own. A posed actor (GPose's, another
+    /// plugin's) or the test clone is kept by where it stands among the objects, and someone else may stand there next -
+    /// its kept cum isn't moved onto a new reading, only shown while the reading has as many points as before.</summary>
+    private unsafe bool KeptOwnBody(nint actor) {
+        if(actor == 0 || actor == testClone) return false;
+        var id = ((GameObjectStruct*)actor)->EntityId;
+        return id is not (0 or 0xE0000000);
     }
 
     /// <summary>The point a kept one goes on in a new reading: the nearest of the same kind that cum sticks to, facing
@@ -281,7 +296,7 @@ public sealed partial class Plugin {
         var found = -1;
         foreach(var i in RestNear(cloud, anchor.Rest)) {
             var v = cloud.Vertices[i];
-            if(v.OwnSkin != anchor.OwnSkin || (!anchor.OwnSkin && v.Model != anchor.Model) || !CumSticksTo(cloud, v)) continue;
+            if(v.Hidden || v.OwnSkin != anchor.OwnSkin || (!anchor.OwnSkin && v.Model != anchor.Model) || !CumSticksTo(cloud, v)) continue;
             if(anchor.Normal != Vector3.Zero && Vector3.Dot(SafeNormal(v.RestNormal, anchor.Normal), anchor.Normal) < 0.3f) continue;
             var d = Vector3.DistanceSquared(v.Rest, anchor.Rest);
             if(d < best) { best = d; found = i; }
@@ -290,18 +305,30 @@ public sealed partial class Plugin {
         return found;
     }
 
-    /// <summary>Something worn right over a spot of skin at rest: out in front of it along its facing (to 2.5 cm), within
-    /// a centimetre or so of that line - a top on it, not a neckline or a strap beside it.</summary>
-    private static bool KeptWornOver(SkinCloud cloud, KeptAnchor anchor) {
-        if(anchor.Normal == Vector3.Zero) return false;
+    /// <summary>The worn pieces right in front of a spot of skin at rest: out along its facing (to 2.5 cm), within a
+    /// centimetre or so of that line - null: none.</summary>
+    private static int[]? KeptWornAlong(SkinCloud cloud, Vector3 rest, Vector3 normal) {
+        if(normal == Vector3.Zero) return null;
+        List<int>? found = null;
         for(var t = 0.002f; t <= 0.025f; t += 0.004f)
-            if(cloud.Worn.Contains(CubeKey(anchor.Rest + anchor.Normal * t, 0.01f))) return true;
+            if(cloud.Worn.TryGetValue(CubeKey(rest + normal * t, 0.01f), out var pieces))
+                foreach(var piece in pieces) if(!(found ??= new()).Contains(piece)) found.Add(piece);
+        return found?.ToArray();
+    }
+
+    /// <summary>Something worn right over a spot of skin at rest that wasn't there when the cum was kept - a top put on
+    /// over it. What was there already (a neckline, a strap beside it, that the cum landed next to) doesn't count.</summary>
+    private static bool KeptWornOver(SkinCloud cloud, KeptAnchor anchor) {
+        var now = KeptWornAlong(cloud, anchor.Rest, anchor.Normal);
+        if(now == null) return false;
+        foreach(var piece in now) if(anchor.WornThen == null || Array.IndexOf(anchor.WornThen, piece) < 0) return true;
         return false;
     }
 
     /// <summary>(The bone update) a kept blob on a body read again: put on the new reading. False: not yet (being read, or
     /// waiting its turn), or nowhere to go - hidden till the next reading.</summary>
-    private bool KeptRemapBlob(KeptBlob b, SkinCloud cloud) {
+    private bool KeptRemapBlob(KeptBlob b, SkinCloud cloud, nint body) {
+        if(!KeptOwnBody(body)) return cloud.Vertices.Count == b.Points;          // (not one to move: as it always was)
         if(cloud.Vertices.Count == 0 || cloud.RestGrid == null) return false;   // (nothing read: wait for a reading that has it)
         keptRemapBusy = true;
         if(keptRemapLeft <= 0) return false;
@@ -319,7 +346,8 @@ public sealed partial class Plugin {
 
     /// <summary>(The bone update) a kept strand on a body read again: each of its points on the skin put on the new reading.
     /// False: not yet, or a point of it with nowhere to go - the whole strand hidden till the next reading.</summary>
-    private bool KeptRemapStrand(KeptStrand s, SkinCloud cloud) {
+    private bool KeptRemapStrand(KeptStrand s, SkinCloud cloud, nint body) {
+        if(!KeptOwnBody(body)) return cloud.Vertices.Count == s.Points;          // (not one to move: as it always was)
         if(cloud.Vertices.Count == 0 || cloud.RestGrid == null) return false;   // (nothing read: wait for a reading that has it)
         keptRemapBusy = true;
         if(keptRemapLeft <= 0) return false;
@@ -598,7 +626,7 @@ public sealed partial class Plugin {
             if(i < near.Count) {
                 var (_, b, body, _) = near[i];
                 if(!b.OnSkin) { centre = b.Centre; turn = b.Turn; stretch = b.Stretch; }
-                else if(skins.TryGetValue(body, out var cloud) && cloud.Done && (cloud.Read == b.Read || KeptRemapBlob(b, cloud)) &&
+                else if(skins.TryGetValue(body, out var cloud) && cloud.Done && (cloud.Read == b.Read || KeptRemapBlob(b, cloud, body)) &&
                         SkinSpotNow(body, b.Vertex, b.Around, out var skinAt, out var skinNormal, out var bodyTurn))
                     KeptSkinBlobBone(b, body, skinAt, skinNormal, bodyTurn, out centre, out turn, out stretch);
             }
@@ -650,7 +678,7 @@ public sealed partial class Plugin {
             var ok = false;
             if(i < near.Count) {
                 (_, s, body, _) = near[i];
-                ok = s.Points == 0 || (skins.TryGetValue(body, out var cloud) && cloud.Done && (cloud.Read == s.Read || KeptRemapStrand(s, cloud)));
+                ok = s.Points == 0 || (skins.TryGetValue(body, out var cloud) && cloud.Done && (cloud.Read == s.Read || KeptRemapStrand(s, cloud, body)));
                 if(ok && body != 0) {
                     if(Root(body, out _, out var turnNow, out var scaleNow)) { rootTurn = turnNow; size = MathF.Max(scaleNow.Y, 0.01f); }
                     else ok = false;

@@ -30,6 +30,7 @@ public sealed partial class Plugin {
         public float Width;
         public nint Actor;
         public int Vertex = -1;
+        public int Read;               // (on skin: the skin's reading that point is a number in)
         public int[] Around = Array.Empty<int>();
     }
 
@@ -198,6 +199,7 @@ public sealed partial class Plugin {
                         p.Actor = target;
                         CumEyeHit(target, hitAt);
                         p.Vertex = vertex;
+                        p.Read = SkinReadOf(target);
                         p.Around = SkinAround(target, vertex);
                         p.Normal = hitNormal;
                         p.At = hitAt + hitNormal * (StrandModelRadius * p.Width * 0.36f + 0.001f);

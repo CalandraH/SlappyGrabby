@@ -82,6 +82,7 @@ public sealed partial class Plugin {
         public int WasStage;           // (kept: where it was - 2 the floor, 4 skin - for the one ahead of it to line up to)
         public nint OnActor;           // (on skin: whose, which of their skin points - and which way it lies, their model space)
         public int OnVertex = -1;
+        public int OnRead;             // (the skin's reading that point is a number in - read again since: it means nothing)
         public int[] OnAround = Array.Empty<int>();   // (the skin points round it - their facing averaged: the skin's lie there, not one point's)
         public Vector3 OnLay;
         public Vector3 At, Speed, Lay;   // (Lay: which way it was going as it landed - a strand's piece lands as a streak)
@@ -598,6 +599,7 @@ public sealed partial class Plugin {
                             p.OnActor = target;
                             CumEyeHit(target, hitAt);
                             p.OnVertex = vertex;
+                            p.OnRead = SkinReadOf(target);
                             p.OnAround = SkinAround(target, vertex);
                             p.At = hitAt;
                             // (which way it lies: along the way it was going, flat to the skin - kept in their own space)
