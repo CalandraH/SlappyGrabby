@@ -150,17 +150,12 @@ public sealed partial class Plugin {
             return Vector3.Distance(p, a + ab * along);
         }
         var near = reach / size;
-        var genital = cloud.GenitalBone ??= cloud.BoneNames.Select(n => n.StartsWith("iv_ochinko", StringComparison.Ordinal) || n.StartsWith("iv_funyachin", StringComparison.Ordinal) ||
-                                                                       n.StartsWith("iv_kintama", StringComparison.Ordinal) || n.StartsWith("iv_tama", StringComparison.Ordinal)).ToArray();
         var best = float.MaxValue;
         var found = -1;
         Vector3 bestAt = default, bestNormal = default;
         void Look(int index) {
             var v = cloud.Vertices[index];
-            if(v.Kind is ZoneKind.Penis or ZoneKind.Balls or ZoneKind.Hand) return;   // (no one's shaft, nor a hand on it: it never sticks there - it slides off, on by)
-            // (...nor anything hung on a penis's or testicle's bones - a flaccid one, the balls - whatever part it was read as)
-            for(var w = 0; w < v.Bones.Length; w++) if(v.Weights[w] > 0.25f && v.Bones[w] < genital.Length && genital[v.Bones[w]]) return;
-            if(v.Area == TouchArea.Hair || v.Kind is ZoneKind.Ears or ZoneKind.Tail) return;   // (hair, ears, tails: it passes them by - skin only)
+            if(!CumSticksTo(cloud, v)) return;
             if(!SkinPointNow(body, pose, cloud, v, out var p, out var n)) return;
             var d = Apart(p, out _);
             if(d > near || d >= best) return;
@@ -208,12 +203,27 @@ public sealed partial class Plugin {
         return true;
     }
 
+    /// <summary>A skin point cum can stick to: not a shaft, the balls or a hand (it slides off them, on by), nor anything
+    /// hung on a penis's or testicle's bones (a flaccid one, the balls - whatever part it was read as), nor hair, ears or
+    /// a tail (it passes them by - skin only).</summary>
+    private static bool CumSticksTo(SkinCloud cloud, SkinVertex v) {
+        if(v.Kind is ZoneKind.Penis or ZoneKind.Balls or ZoneKind.Hand) return false;
+        var genital = cloud.GenitalBone ??= cloud.BoneNames.Select(n => n.StartsWith("iv_ochinko", StringComparison.Ordinal) || n.StartsWith("iv_funyachin", StringComparison.Ordinal) ||
+                                                                       n.StartsWith("iv_kintama", StringComparison.Ordinal) || n.StartsWith("iv_tama", StringComparison.Ordinal)).ToArray();
+        for(var w = 0; w < v.Bones.Length; w++) if(v.Weights[w] > 0.25f && v.Bones[w] < genital.Length && genital[v.Bones[w]]) return false;
+        return !(v.Area == TouchArea.Hair || v.Kind is ZoneKind.Ears or ZoneKind.Tail);
+    }
+
     /// <summary>The skin points nearest one (at rest, a couple of centimetres round it): for its smoothed facing.</summary>
-    private int[] SkinAround(nint actor, int vertex) {
-        if(!skins.TryGetValue(actor, out var cloud) || !cloud.Done || vertex < 0 || vertex >= cloud.Vertices.Count) return Array.Empty<int>();
+    private int[] SkinAround(nint actor, int vertex) =>
+        skins.TryGetValue(actor, out var cloud) && cloud.Done ? SkinAround(cloud, vertex) : Array.Empty<int>();
+
+    /// <summary>The same, from the skin itself (its grid: the cubes round the point, not every point).</summary>
+    private static int[] SkinAround(SkinCloud cloud, int vertex) {
+        if(vertex < 0 || vertex >= cloud.Vertices.Count) return Array.Empty<int>();
         var centre = cloud.Vertices[vertex].Rest;
         var near = new List<(float D, int I)>();
-        for(var i = 0; i < cloud.Vertices.Count; i++) {
+        foreach(var i in cloud.RestGrid != null ? RestNear(cloud, centre) : Enumerable.Range(0, cloud.Vertices.Count)) {
             if(i == vertex) continue;
             var d = Vector3.DistanceSquared(cloud.Vertices[i].Rest, centre);
             if(d < 0.025f * 0.025f) near.Add((d, i));
