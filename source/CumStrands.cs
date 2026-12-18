@@ -112,6 +112,10 @@ public sealed partial class Plugin {
             if(!s.On) continue;
             var age = now - s.Born;
             if(age > 11) { s.On = false; continue; }
+            // (a body under it read again since a point of it landed - a new outfit: those points mean nothing now - gone)
+            var stale = false;
+            for(var i = 0; i < s.Count && !stale; i++) stale = s.P[i].State == 2 && s.P[i].Read != SkinReadOf(s.P[i].Actor);
+            if(stale) { s.On = false; continue; }
             // (staying: kept once it's all down - or, still hanging somewhere, after a while)
             if(CumStays && age > 3.5) {
                 var settled = true;
@@ -194,12 +198,12 @@ public sealed partial class Plugin {
                 foreach(var target in targets) {
                     var selfShot = target == (s.From != 0 ? s.From : me);
                     if(selfShot && tipKnown && Vector3.Distance(p.At, tip) < 0.035f) continue;
-                    if(ShotHitSkin(target, before[i], p.At, StrandModelRadius * p.Width + 0.006f, selfShot, out var vertex, out var hitAt, out var hitNormal)) {
+                    if(ShotHitSkin(target, before[i], p.At, StrandModelRadius * p.Width + 0.006f, selfShot, out var vertex, out var hitAt, out var hitNormal, out var hitRead)) {
                         p.State = 2;
                         p.Actor = target;
                         CumEyeHit(target, hitAt);
                         p.Vertex = vertex;
-                        p.Read = SkinReadOf(target);
+                        p.Read = hitRead;
                         p.Around = SkinAround(target, vertex);
                         p.Normal = hitNormal;
                         p.At = hitAt + hitNormal * (StrandModelRadius * p.Width * 0.36f + 0.001f);

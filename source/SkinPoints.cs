@@ -493,6 +493,7 @@ public sealed partial class Plugin {
                 }
                 foreach(var file in new List<string>(thighFiles.Keys)) if(file != thighBest) thighFiles.Remove(file);
             }
+            var onePiece = new Dictionary<int, int[]>();   // (each piece's [piece], shared by all the cubes only it is in)
             foreach(var (kind, byFile) in found) {
                 // (what's worn over the body, from every model - drawn: not a piece partial undress took off; not hair, ears,
                 // a tail or a penis: they aren't worn over it)
@@ -501,7 +502,7 @@ public sealed partial class Plugin {
                         foreach(var v in list) {
                             if(v.OwnSkin || v.Hidden || v.Area == TouchArea.Hair) continue;
                             var cube = CubeKey(v.Rest, 0.01f);
-                            if(!cloud.Worn.TryGetValue(cube, out var pieces)) cloud.Worn[cube] = [v.Model];
+                            if(!cloud.Worn.TryGetValue(cube, out var pieces)) cloud.Worn[cube] = onePiece.TryGetValue(v.Model, out var one) ? one : onePiece[v.Model] = [v.Model];
                             else if(Array.IndexOf(pieces, v.Model) < 0) cloud.Worn[cube] = [.. pieces, v.Model];
                         }
                 // the model that covers the most of that part (by area: a detailed chain / piercing has lots of points
