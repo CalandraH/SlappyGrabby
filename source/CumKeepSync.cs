@@ -188,9 +188,9 @@ public sealed partial class Plugin {
             var past = had ?? keptSyncLeft.GetValueOrDefault(got.Owner);   // (what's been cleaned off them)
             keptSyncLeft.Remove(got.Owner);
             var written = got.Set.CameAt - KeptSyncSlack(got.Set);   // (at the soonest)
-            // (one still waiting to go on - something landing on them: its wait goes on, not from the start)
+            // (one still waiting to go on - something landing on them: its wait goes on, not from the start; one with none on them, or cleaned off, wasn't)
             var held = keptSyncHeld[got.Owner] = new KeptSyncHeld { Actor = got.Actor, Set = got.Set, Placed = had?.Placed, GoneSince = had?.GoneSince ?? -1,
-                HeldAt = had is { On: false } ? had.HeldAt : now, Says = had?.Says ?? 0,
+                HeldAt = had is { On: false, Cleaned: false } && had.Blobs + had.Strands > 0 ? had.HeldAt : now, Says = had?.Says ?? 0,
                 Wiped = past?.Wiped, WipedAt = past == null || got.Set.Blobs + got.Set.Strands == 0 ? -1 : past.WipedAt,   // (none on them: what comes next is new)
                 WipedLeft = past?.WipedLeft == got.Set.EyeLeft ? past.WipedLeft : 0f, WipedRight = past?.WipedRight == got.Set.EyeRight ? past.WipedRight : 0f,
                 Seen = past?.Seen ?? new(), HitLeft = had?.HitLeft ?? -1, HitRight = had?.HitRight ?? -1, StrandsTill = past?.StrandsTill ?? -1,
