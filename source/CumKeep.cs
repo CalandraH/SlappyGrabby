@@ -122,6 +122,9 @@ public sealed partial class Plugin {
 
     private const uint KeptNoIdOwner = 0xF1000000;
 
+    /// <summary>Drawn as a Lalafell right now (not just not drawn for a moment, with a Lalafell's settings under another look).</summary>
+    private static bool KeptLeftOut(nint actor) => DrawOf(actor) != 0 && DrawnLalafell(actor);
+
     private KeptGroup KeptGroupFor(string key, uint owner, Vector3 anchor) {
         if(!keptGroups.TryGetValue(key, out var g)) keptGroups[key] = g = new KeptGroup { Owner = owner, Anchor = anchor, Born = clock.Elapsed.TotalSeconds };
         return g;
@@ -537,6 +540,7 @@ public sealed partial class Plugin {
             var bodyAt = g.Anchor;
             if(g.Owner != 0) {
                 if(!at.TryGetValue(g.Owner, out body) || body == 0 || !Root(body, out bodyAt, out _, out _)) continue;   // (not around now: waits)
+                if(KeptLeftOut(body)) continue;   // (never shown on a Lalafell)
                 bodiesNow.Add(body);
             }
             foreach(var b in g.Blobs) {

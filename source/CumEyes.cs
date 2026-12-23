@@ -78,6 +78,8 @@ public sealed partial class Plugin {
         foreach(var (actor, c) in eyeCovers) {
             if(!ObjectAlive(actor) || !config.Enabled) { (gone ??= new()).Add(actor); continue; }
             var open = now > c.Until || !config.CumEyeClose;
+            // (drawn as a Lalafell now: open at once - shut again once they aren't, if it still should be)
+            if(KeptLeftOut(actor)) { c.Shown[0] = c.Shown[1] = 0f; if(open) (gone ??= new()).Add(actor); continue; }
             var any = false;
             var amount = new float[2];
             for(var side = 0; side < 2; side++) {
