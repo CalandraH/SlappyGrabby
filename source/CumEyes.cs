@@ -28,6 +28,7 @@ public sealed partial class Plugin {
 
     /// <summary>(The bone update) something of the cum landed on someone's skin here: an eye there shut, or squinting.</summary>
     private void CumEyeHit(nint actor, Vector3 at) {
+        KeptSyncTouched(actor);   // (a pair's: something's on them again - CumKeepSync.cs)
         if(!config.CumEyeClose || actor == 0 || DrawnLalafell(actor)) return;
         if(!Root(actor, out var rootAt, out var rootTurn, out var rootSize)) return;
         var size = MathF.Max(rootSize.Y, 0.3f);
@@ -44,6 +45,7 @@ public sealed partial class Plugin {
             }
             c.Want[side] = MathF.Max(c.Want[side], shut);
             c.HitAt[side] = now;
+            KeptSyncEyeHit(actor, side);   // (a pair's, cleaned off here before: shut again - CumKeepSync.cs)
             // (staying: shut till it's cleaned off; not: as long as the piece lies there)
             c.Until = CumStays ? double.MaxValue : now + 9;
         }
