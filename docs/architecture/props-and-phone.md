@@ -298,6 +298,8 @@ Any rigid prop that is not fixed (`RpTumbles`) can be aimed and thrown, dropped 
 4. When all is at rest, `Tumbling.RpFellTo` encodes start, landing, smash and hit once into the prop's sync payload.
 5. Every other screen replays that flight and bends its end to match (`TumbleRun.Bend`).
 
+Pairs are told "thrown" until the path is known. Their screens swing the arm once for it, and bring it back if the thing is still in the hand after that.
+
 Hitting a consenting person (`IPropConsent.MayHit`) knocks them back (`LeashYanks.KnockBack`). A tossed smoke uses a lighter stick physics (`PropScene.Fling`) and fades after `config.RpTossStays` seconds.
 
 **Guards.**
