@@ -55,6 +55,8 @@ People are named by an ident, a hash of the character's name and home world (`Sy
 - `Replaying` is true while an old, held message is being read. Things that count, such as an invitation, must not begin because of it.
 - A state that comes before its sender's character is found is held and tried again.
 
+The small messages (`"quick"`, for the pairs they name only) come as `ServerLink.Quick`. One from a pair who isn't around you any more comes as `Ahead`: they went through a door with you on their hand ([people.md](people.md#through-a-door-after-somebody)). `HereSaid` knows what the server was last told of where you are.
+
 Turning the plugin off keeps the connection for a moment, so that pairs hear you let go. Then `StopSync` ends it. Suites: SyncMessages, Contracts.
 
 ## State out
@@ -247,6 +249,7 @@ What a gate is called, takes and returns stays as it is, like a word of the stat
 | --- | --- |
 | Contracts | States out and in against earlier versions, sizes, consent, IPC |
 | SyncMessages | Messages in pieces, lengths, closing |
+| Trips | Which door it was, what is told and believed, which yes goes along |
 | Sound | What a pair may make you hear |
 | PairEmotes | Emotes started together |
 | StopAll | That the connection and the consents have their place among what ends |

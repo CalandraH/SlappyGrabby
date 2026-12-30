@@ -191,6 +191,21 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `TableTerms` | `TableTerms.cs` | What whoever puts a card table up decides for it: what for, how fast, by which of the rules that can be chosen. |
 | `TableTops` | `TableTops.cs` | The tops of the card tables that are out, for whatever's put down or thrown: none of them is the game's own. |
 
+### Trip
+
+| Class | File | What it is for |
+|---|---|---|
+| `Trip` | `Trip.cs` | The way somebody who leads you went: through which door, from where, to where. |
+| `TripDoor` | `Trip.cs` | What a trip begins at. |
+| `TripEnd` | `Trip.cs` | What a trip ends at. |
+| `TripKnown` | `TripKnown.cs` | What there is to be known of shards and people to tell which way somebody went: from the game (TripDoors), or made up (tests/Trips). |
+| `TripNear` | `Trip.cs` | A door, a shard, a line, somebody near you that leads elsewhere. |
+| `TripPlace` | `Trip.cs` | Where somebody is, as far as a door makes a difference. |
+| `TripRules` | `TripRules.cs` | Which trips there are: what leads where, whether somebody's there, whether what a pair says can be one at all. |
+| `TripTie` | `Trip.cs` | How two of you were joined as one went ahead. |
+| `TripTook` | `TripTook.cs` | Told by where you stood and where you've come out: which door you took. |
+| `TripWords` | `TripWords.cs` | A trip as it's told to the one who's led, and to nobody else: one of the server's small messages (letters, numbers, no quotes). |
+
 ### Others
 
 | Class | File | What it is for |
@@ -226,6 +241,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `GatedLog` | `GatedLog.cs` | Two logs. |
 | `HandSpares` | `LessGarbage.cs` | What posing a set of hands needs for a moment, one after another (yours, your pairs', the ghost's) - handed back emptied, used again. |
 | `HandStroke` | `OptionsWindow.cs` | One hand's strokes in a hand DPS (HandDps.cs). |
+| `HereSaid` | `HereSaid.cs` | What the server was last told of who and where you are, and when it's to be told again. |
 | `HolePreset` | `HolePresets.cs` | A saved set of spots (Configure Holes): pussy, butthole, mouth - as set up. |
 | `HonorificStat` | `HonorificTitle.cs` | One stat as an Honorific title (Settings.HonorificStats, by the stat): whether it's shown, and what it says then (none: as it comes). |
 | `HookOriginal` | `HookOriginal.cs` | The game's own function behind a hook of ours, for one another thread keeps calling. |
@@ -244,6 +260,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `Migrations` | `Migrations.cs` | Settings saved by an older version, brought up to now as the plugin starts. |
 | `ModPaths` | `ModPaths.cs` and others | What one draw's files stand for. |
 | `Newest` | `Newest.cs` | Things made once and had again by their key, the last so many: past that the one nobody's asked for the longest goes, never all of them. |
+| `OnceAlong` | `OnceAlong.cs` | A yes for this once goes along through a door: which one, with whom, to where, and till when. |
 | `OrderLooks` | `OrderLooks.cs` | When to look who runs before us on the game's render: a look goes through the whole way here, by name. |
 | `PackFolder` | `PackFolder.cs` | A pack unpacked into a folder. |
 | `PackedProps` | `PackedProps.cs` | The props' files in one piece: those of a sort one after another, so what's alike in them is only in there once. |
@@ -444,6 +461,15 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `SoundOutput` | `SoundOutput.cs` | One output that plays, with all that goes into it: made whole beside the frame, or not at all. |
 | `SoundReverb` | `SoundReverb.cs` | The reverb: what's sent in (mono), out in stereo. |
 | `SoundSend` | `SoundReverb.cs` | A sound's share going into the reverb: mono, as loud as it's sent. |
+
+### Trip
+
+| Class | File | What it is for |
+|---|---|---|
+| `TripDoors` | `TripDoors.cs` | The doors, shards, people and lines around you that lead elsewhere, and where you are. |
+| `TripMenus` | `TripMenus.cs` | The game's own menus on the way after somebody: the line, the ward, the shard or the room they took is picked, and nothing else is ever answered. |
+| `TripSheets` | `TripSheets.cs` | What the game's own tables say about ways elsewhere: which doors and people take you somewhere for nothing, which shards there are. |
+| `TripTexts` | `TripTexts.cs` | What the game's menus and questions on such ways say, in the language it's played in: only those are ever answered. |
 
 ### Others
 
@@ -1576,6 +1602,16 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `SyncClient` | `Sync.cs` | Maintains the background WebSocket connection, reconnect backoff, and message queues for the sync server. |
 | `SyncMessages` | `SyncMessages.cs` | What the sync server says, a message at a time, however many pieces it comes in. |
 | `SyncToolbar` | `SyncToolbar.cs` | Draws the Sync tab's toolbar tiles, pair entry, and search controls, plus dev walking-with-pairs and relay settings. |
+
+### Trip
+
+| Class | File | What it is for |
+|---|---|---|
+| `TripAgain` | `TripAgain.cs` | Two who were joined and went through a door one after the other: once both are there, whoever held on takes hold again. |
+| `TripFollow` | `TripFollow.cs` | Whoever leads you has gone through a door: you walk to it, go through it too, and up to them. |
+| `TripLead` | `TripLead.cs` | You lead somebody and go through a door: once you're there, they're told which one, and where to. |
+| `TripTies` | `TripTies.cs` | How you and somebody are joined - by the hand, a leash, a carry, the tail - and taking hold again just so on the other side of a door. |
+| `Trips` | `Trips.cs` | Through a door together: the one ahead says where to, the other comes after, and you hold on to each other again. |
 
 ### Zoom
 
