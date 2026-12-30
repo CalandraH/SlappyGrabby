@@ -356,7 +356,7 @@ What is used without being played is made by `Around`, a part of `GameHub`. Each
 | Class | File | What |
 |---|---|---|
 | `Rides`, `RideBodies` | the file of that name | Who rides what, and their bones on it. `RideMotion` leans, rolls and jumps by speed alone, `RidePose` has the body for it: nothing in either knows the game. |
-| `Seats`, `SeatBodies`, `SitPoses` | the file of that name | Chair and hot tub, sat on from in front. The ways of sitting are the game's own, for the card tables and boards too (`Settings.RpSitPose`). |
+| `Seats`, `SeatBodies`, `SitPoses` | the file of that name | Hot tub, got into from in front. The ways of sitting are the game's own, for the card tables and boards too (`Settings.RpSitPose`). |
 | `Trays` | `source/Trays.cs` | What stands on which tray, on which place. |
 | `Grills`, `Laptops`, `Cuffs` | the file of that name | A grill is kept by whoever put it up, others' clicks go to them. Handcuffs are only ever one's own. |
 | `Dining` | `source/Dining.cs` | What takes both hands: eaten with a fork, ladled out of a pot, turned with a spatula. The props know it as `IDining`. |

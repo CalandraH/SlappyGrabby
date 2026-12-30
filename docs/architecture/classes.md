@@ -863,7 +863,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `PartyDyes` | `PartyDyes.cs` | What can be coloured on the party pack's things, and on the cups and cans there were: what each colour's for, some that go together. |
 | `PartyKinds` | `PartyKinds.cs` | What came with the party pack: how each is held, how it lies, what it sounds like put down. |
 | `PartyShapes` | `PartyShapes.cs` | What the party pack's things are as they fall: a ball, or a box as big as they are. |
-| `PartySounds` | `PartySounds.cs` | What the party props have to be heard: eaten with something, ladled, peeled, a phone snapped shut. |
+| `PartySounds` | `PartySounds.cs` | What the party props have to be heard: eaten with something, ladled, a phone snapped shut. |
 
 ### Penis
 
