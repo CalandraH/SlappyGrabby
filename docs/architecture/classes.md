@@ -313,6 +313,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `DpsLink` | `DpsLinks.cs` | One DPS going: whose (From: the shaft's - or whoever's touched by that hand, licked by that mouth) into whose spot (On: the hand's, the mouth's owner). |
 | `DpsLinks` | `DpsLinks.cs` | Every DPS going, and what's asked of them. |
 | `ExternalTiming` | `ExternalTiming.cs` | A pair can be posed over IPC whether or not the other plugin times the whole scene. |
+| `HouseTables` | `HouseTables.cs` | The billiard tables among a house's furniture, by their place in the house's own list: where they stand, and whether they're drawn. |
 | `KissStance` | `KissLegs.cs` | How someone's legs are for kissing, kept from one kiss to the next: down on the knees, they stay down after a kiss (till they walk off) ... |
 
 ## 3 Body
@@ -1181,6 +1182,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `MouthSounds` | `MouthSounds.cs` | What a mouth does besides opening: sucking, gagging and licking are heard, counted, and felt by the two. |
 | `Names` | `Names.cs` | Who somebody is in the two logs. |
 | `NpcLook` | `CopyLooks.cs` | An NPC's look, as the game has it (enough to make it again anywhere). |
+| `OnWalls` | `OnWalls.cs` | What a hoop and a dart board are like on a wall: without their stand, as high as they've been put. |
 | `OpenHoles` | `HoleOpen.cs` | DPS into the butthole or the pussy: it opens round the shaft - as hand-made shapes of each have it (open part of the way round a usual one, all the way round a thick one) ... |
 | `OpenMouths` | `MouthFace.cs` | DPS into the mouth: the face goes with it - as a hand-made animation of it has it. |
 | `Oral` | `Oral.cs` | DPS into the mouth, the mouth's own part of it - as the one whose mouth it is has it set (their settings, sent to their pairs). |
@@ -1409,7 +1411,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `PoolHide` | `PoolHide.cs` | Whoever's in the way of your shot, out of the picture for as long as that takes. |
 | `PoolHud` | `PoolHud.cs` | What's on the screen of a game of pool: the panel, the cue ball from above, the lines on the cloth. |
 | `PoolNear` | `PoolNear.cs` | The cue as it's aimed, told right away between those who are close to the table. |
-| `PoolPlace` | `PoolPlace.cs` | Where a pool table of yours stands, and how big it is there. |
+| `PoolPlace` | `PoolPlace.cs` | Where a pool table of yours stands, and how big it is there: on the floor, on something, or in the place of a house's own billiard table. |
 | `PoolProps` | `PoolProps.cs` | What the props ask of a pool table. |
 | `PoolStance` | `PoolStance.cs` | Where one stands for a shot, how the cue lies then, and the stroke. |
 | `PoolTables` | `PoolTables.cs` | The pool tables: who's at one, the shots, the balls as they roll. |

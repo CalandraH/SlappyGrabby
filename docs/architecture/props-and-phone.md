@@ -261,6 +261,7 @@ Props can be put down on any visible flat surface from `PropsWindow`, `PropBubbl
 | `PropGhost` | `source/RpGhost.cs` | The preview of a prop being placed, from its model, with a ray cast as fallback. |
 | `SurfaceLook` | `source/RpSurface.cs` | Looks at the depth round the mouse through Aftertouch's `DepthProbe`, fits a plane, checks the edges and refuses actors. |
 | `SurfaceSpots` | `source/RpSurface.cs` | Judges a spot by what was seen: flat, roomy and going on far enough. |
+| `OnWalls` | `source/OnWalls.cs` | A hoop and a dart board on a wall: which hang, and what there is of them then. |
 | `PlaceByGrab` | `source/PlaceByGrab.cs` | Puts a held prop down with a click while the grab key is held. |
 | `PropKeys` | `source/RpPlaced.cs` | Makes keys for shared props. |
 | `PropOwners` | `source/RpSync.cs` and its other parts | Settles who owns a shared prop. |
@@ -280,6 +281,9 @@ Props can be put down on any visible flat surface from `PropsWindow`, `PropBubbl
 
 - `PlacedProps.RpPlacedLeft` removes placed props left far behind, and thrown ones some seconds after they rest.
 - `PropOwners.RpCountAbove` makes a new key when the touch count reaches the most a pair can be told (`RpNumbersUnder`).
+- A game (`PropScene.Fixture`) is dragged by its ghost alone (`PlacedProps.OnlyGhost`), so that what's under the mouse can be seen: `SurfaceLook.StandFor` finds housing furniture that has no collision too. A hoop or a dart board dragged onto a wall hangs there at the mouse's height (`BallGame.RpHangs`); a hoop has the pose `BallShapes.Hung` then, which older versions refuse.
+- A pool table put up near a house's own billiard table takes its place (`PoolPlace`, `HouseTables`): as big, let into the floor, and that one isn't drawn meanwhile. Every screen finds that by where the table stands, nothing is sent.
+- With the mouse only resting on a prop its clicks are kept from the game, the wheel isn't (`MouseOwner.PassWheel`, `PhoneMouse`).
 - `SurfaceLook` rests when the overlay can't look, and collision is used until it can.
 
 **Test suites:** `SurfaceLook`, `Props`, `Gone`.
