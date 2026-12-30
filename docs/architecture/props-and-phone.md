@@ -349,6 +349,28 @@ What is played at a table, on the track or with a sparkler is a class of its own
 | `Owed` | `source/Owed.cs` | Who owes whom, each table's by itself. Only on your own computer. |
 | `BorrowedCamera` | `source/BorrowedCamera.cs` | The game's camera while a game turns it, and what it was before. |
 
+### Rides, seats, trays, the grill, the laptop and handcuffs
+
+What is used without being played is made by `Around`, a part of `GameHub`. Each has a class of its own, with the plugin's side of it, and one that answers for its props (`...Props`, a `TableGame`).
+
+| Class | File | What |
+|---|---|---|
+| `Rides`, `RideBodies` | the file of that name | Who rides what, and their bones on it. `RideMotion` leans, rolls and jumps by speed alone, `RidePose` has the body for it: nothing in either knows the game. |
+| `Seats`, `SeatBodies`, `SitPoses` | the file of that name | Chair and hot tub, sat on from in front. The ways of sitting are the game's own, for the card tables and boards too (`Settings.RpSitPose`). |
+| `Trays` | `source/Trays.cs` | What stands on which tray, on which place. |
+| `Grills`, `Laptops`, `Cuffs` | the file of that name | A grill is kept by whoever put it up, others' clicks go to them. Handcuffs are only ever one's own. |
+| `Dining` | `source/Dining.cs` | What takes both hands: eaten with a fork, ladled out of a pot, turned with a spatula. The props know it as `IDining`. |
+| `PartyKinds`, `PartyDyes`, `PartyShapes`, `PartySounds` | the file of that name | How each is held, coloured, thrown and heard. The older lists ask there. |
+| `BallReturns`, `Splats` | the file of that name | The tennis ball that's caught again, and what bursts. |
+
+- What stands on a tray or is ridden keeps the place it was put down at (`Prop.PutAt`). Only where it's drawn is worked out anew each frame, on every screen, so nothing is sent for it.
+- What pairs are told of all this is `AroundSaid`, read and written by `Around`.
+- Whoever rides or sits is posed as far as what they're on is drawn (`Unseen.SatWithin`).
+- The hands' own movements are `SceneDishes` (eating, the ladle, the spatula), `ScenePeels` and `ScenePhones`. `SceneMoves` says which of them something is. They know the scene as `ISceneHands` and what's being done as `ISceneJob`, never `PropScene` itself. A new movement gets a class like these.
+- How each is held by itself is in `PartyKinds.Idle`, which way round it's put down in `PartyKinds.Lies`: as it's held, or it spins in the hand on the way.
+- Something lower than an arm gets: `Down` (`SceneDishes`) says each frame where the wrist's to be, and they bend down to that (`StandingBody.Reaches`), on every screen. What `PartyKinds.Bends` names is put down and taken up off the floor that way too (`PutWrist`, `LowWrist`).
+- A prop that's just been taken out is seen only once the hand is nearly up with it (`PropsFrame`), and one that stands upright stays upright on its way to the hand (`PropWay.Upright`).
+
 - A game takes the camera with `BorrowedCamera.Take` and gives it back with `Back`. It never keeps the camera's address itself: after a loading screen or a logout that camera is gone.
 - The layer below asks every game at once through an interface that `GameHub` answers: `IEveryGame` (the frame, the bones, the mouse) and `IPlayersStand` (how a player stands, for `StandingBody`).
 - What the rules of each card game do is beside `CardGame`: `PokerPots`, `BlackjackRules`, `RouletteRules`.
