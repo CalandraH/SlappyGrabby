@@ -1010,6 +1010,15 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `WantedHold` | `RemoteHands.cs` | Sync, part 2: your hands go to your pairs, theirs come to you. |
 | `WantedLeash` | `RemoteHands.cs` | A pair's leash on someone, as they said ("mself": their own minion). |
 
+### Scene
+
+| Class | File | What it is for |
+|---|---|---|
+| `SceneAligns` | `SceneAlign.cs` and others | Where the ones of a scene are put that can be moved here: lined up by their bones, and nudged from there. |
+| `SceneFront` | `SceneFront.cs` | Where something is before somebody: off the middle of their shoulders, the way their chest faces, x to a hand's own side. |
+| `SceneMath` | `SceneMath.cs` | The ways, turns and easings everything in the prop scene is told with. |
+| `SceneSays` | `SceneSays.cs` | What the prop scene tells of each moment: what is heard, which hand is wanted where. |
+
 ### Shot
 
 | Class | File | What it is for |
@@ -1210,8 +1219,6 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `Reactions` | `React.cs` | The whole body taking a DPS impact, along with the jiggle: the hips jolt the way they're pushed (round the point between the hip joints - the legs and feet stay where they are ... |
 | `RecordedSounds` | `RecordedSounds.cs` | The DPS's own sounds as they were recorded: each one .ogg in the dll with all its takes one after another, and a list beside it saying where each starts and how long it is ... |
 | `RefusedBy` | `RefusedBy.cs` | Whose something somebody has turned off - "\*": everyone's but those allowed. |
-| `SceneAligns` | `SceneAlign.cs` and others | Where the ones of a scene are put that can be moved here: lined up by their bones, and nudged from there. |
-| `SceneMath` | `SceneMath.cs` | The ways, turns and easings everything in the prop scene is told with. |
 | `ShaftAfter` | `ShaftAfter.cs` | What's done to a shaft's joints after us - Customize+ and the like - learnt from how they're drawn against how we left them ... |
 | `SharedClimax` | `SharedClimax.cs` | The climax sequence of a DPS (TimelineSequence.cs) is played by everyone in it, as their animations go together - but it's the climax of whoever pressed their heart ... |
 | `Shatter` | `Shatter.cs` | Glass in pieces: its own model, cut up beforehand (bits.py), every piece on a bone of its own. |
