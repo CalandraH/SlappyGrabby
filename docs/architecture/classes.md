@@ -890,7 +890,6 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `PassedOut` | `RpPassOut.cs` | Passed out: too many of them (RpSleepy.cs), or because they say so. |
 | `PhoneInHand` | `RpPhone.cs` | The phone in a hand that had a prop. |
 | `PlacedBoxes` | `RpPlacedPick.cs` | The boxes there are this frame, and which of them the mouse is on: looked for anew only when they or the mouse have moved. |
-| `PlacedProps` | `RpPlaced.cs` | Tracks prop placement, sliding, distance timeouts, and rest expiry for props set down in the world. |
 | `PlainLooks` | `RpBaking.cs` | Parses and formats baked static-model look keys for stationary RP props. |
 | `PlainModels` | `RpBaking.cs` | What's only standing there needs no bones: after a few seconds of nothing it's drawn with a plain model of itself, as it is just then (PropBaker.cs) - on one bone ... |
 | `Pose` | `RpScene.cs` | Position and rotation of a prop or body socket in the prop scene. |
@@ -1194,6 +1193,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `PerfScene` | `PerfScene.cs` | What's going on while times are taken: what you're doing, and how much there is of everything. |
 | `PhotoKey` | `PhotoKey.cs` | Space held with the phone out: a photo. |
 | `PlaceByGrab` | `PlaceByGrab.cs` | The grab key, and a click where a prop's to stand. |
+| `PlacedProps` | `PlacedProps.cs` | Tracks prop placement, sliding, distance timeouts, and rest expiry for props set down in the world. |
 | `Plaps` | `Plaps.cs` | The sound of a DPS impact: one of a set of takes, at random each time, played at the opening - the one being entered's: their set, their loudness, or none if their tick's off ... |
 | `Playing` | `Playing.cs` | Inspects a character's currently playing ActionTimeline and Penumbra animation path and builds timeline groups. |
 | `PluginLinks` | `PluginLinks.cs` | The other plugins Slappy works with: whether each is here and running, opened from here - or found in the installer. |

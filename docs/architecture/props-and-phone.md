@@ -257,7 +257,7 @@ Props can be put down on any visible flat surface from `PropsWindow`, `PropBubbl
 
 | Class | File | What |
 |---|---|---|
-| `PlacedProps` | `source/RpPlaced.cs` | Placing and sliding modes, and how long placed props stay. |
+| `PlacedProps` | `source/PlacedProps.cs` | Placing and sliding modes, and how long placed props stay. |
 | `PropGhost` | `source/RpGhost.cs` | The preview of a prop being placed, from its model, with a ray cast as fallback. |
 | `SurfaceLook` | `source/RpSurface.cs` | Looks at the depth round the mouse through Aftertouch's `DepthProbe`, fits a plane, checks the edges and refuses actors. |
 | `SurfaceSpots` | `source/RpSurface.cs` | Judges a spot by what was seen: flat, roomy and going on far enough. |
