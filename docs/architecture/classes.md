@@ -126,6 +126,19 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `PresenceGame` | `PresenceGame.cs` | Wires game object tables and client slots into Presence and provides safe native actor address lookups. |
 | `PresenceNotes` | `Presence.cs` | What's to be known before anything's let go of because somebody's gone: is it ever said of one who's still there, and how often is somebody else at an address by then. |
 
+### Props
+
+| Class | File | What it is for |
+|---|---|---|
+| `PropDownload` | `PropDownload.cs` | One file from the internet: gone on with where it stopped, for as long as something still comes. |
+| `PropFetch` | `PropFetch.cs` | Which props' files are downloaded, and when: what's asked for first, the rest in the background, what went wrong again later. |
+| `PropList` | `PropList.cs` | Which props' files this version of the plugin wants. |
+| `PropListed` | `PropList.cs` | One prop's files, as this version wants them. |
+| `PropPiece` | `PropPiece.cs` | A name for one prop's files out of what's in them: the same files have the same one on every computer, however they were packed. |
+| `PropShelf` | `PropShelf.cs` | The props' files on this computer: which of those on the list are here, each in a folder called after what's in it. |
+| `PropSlots` | `PropSlots.cs` | Whose model is whose: a prop is drawn as its owner's "leashed" number so-and-so, each kind with numbers of its own. |
+| `RpOutShown` | `RpOutShown.cs` | Someone else passing out, as it's seen here. |
+
 ### Race
 
 | Class | File | What it is for |
@@ -231,7 +244,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `ModPaths` | `ModPaths.cs` and others | What one draw's files stand for. |
 | `Newest` | `Newest.cs` | Things made once and had again by their key, the last so many: past that the one nobody's asked for the longest goes, never all of them. |
 | `OrderLooks` | `OrderLooks.cs` | When to look who runs before us on the game's render: a look goes through the whole way here, by name. |
-| `PackFolder` | `PackFolder.cs` | The props' pack, unpacked into a folder. |
+| `PackFolder` | `PackFolder.cs` | A pack unpacked into a folder. |
 | `PackedProps` | `PackedProps.cs` | The props' files in one piece: those of a sort one after another, so what's alike in them is only in there once. |
 | `PairAudioSettings` | `PairAudio.cs` | Stored only in the local plugin config, separately for each logged-in character. |
 | `PenumbraCalls` | `PenumbraCalls.cs` | Penumbra asked something, by its name for it. |
@@ -243,7 +256,6 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `PluginInfo` | `PluginInfo.cs` | Build version string and community, support, and repository links for the plugin. |
 | `PluginStarts` | `PluginStarts.cs` | Another plugin started again - updated, reloaded: what we'd made in it is gone, and has to be made again. |
 | `PokerPots` | `PokerPots.cs` | The middle of a poker table: which pots there are, and whose they come to be. |
-| `PropSlots` | `PropSlots.cs` | Whose model is whose: a prop is drawn as its owner's "leashed" number so-and-so, each kind with numbers of its own. |
 | `QuickBarSettings` | `QuickBarData.cs` | The Quick Action Bar as it's kept (Settings.QuickBar). |
 | `ReadAgain` | `Retry.cs` | Read beside the frames the first time it's asked for, and kept. |
 | `RemoteToyGear` | `RemoteToy.cs` | One of your toys a pair's remote can buzz (Settings.RemoteToys - one per kind: vibrator, plug, penis ring, nipple clamps): Slappy's own model ... |
@@ -251,7 +263,6 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `Retries` | `Retry.cs` | The same for several, each on its own. |
 | `Retry` | `Retry.cs` | Something that failed: left alone for a while, then tried again - twice as long after each time in a row, up to the longest, never for good. |
 | `RouletteRules` | `RouletteRules.cs` | What may be bet at a roulette table, and what a number pays. |
-| `RpOutShown` | `RpOutShown.cs` | Someone else passing out, as it's seen here. |
 | `ScreenProjection` | `ScreenProjection.cs` | use the same camera and viewport as Dalamud, sampled once for a batch of points |
 | `Services` | `Services.cs` | Dalamud makes one with Create\<T\> to fill the static properties. |
 | `Settings` | `Settings.cs` | Persisted plugin configuration holding feature toggles, keybinds, consent defaults, sync, RP props, and DPS settings. |
@@ -914,7 +925,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `PropNames` | `RpBallHold.cs` and others | Provides display names, pose labels, tooltips, and dye palettes for RP props such as balls, vapes, and drinks. |
 | `PropOver` | `PropOver.cs` | A prop on its way from where it was - in a hand, between the lips - to where it is now. |
 | `PropOwners` | `RpMore.cs` and others | Arbitrates shared RP prop ownership across pairs by touch counters and adopts props on interaction. |
-| `PropPack` | `PropPack.cs` | The props' pack: unpacked and read, or why it couldn't be; what each kind is made of; the files a prop's look is drawn with. |
+| `PropPack` | `PropPack.cs` | What each kind of prop is made of, and the files its look is drawn with - as they come (PropFetch.cs). |
 | `PropPicture` | `PropEffects.cs` | The game's picture, for what's drawn in it. |
 | `PropPours` | `PropPours.cs` | A drink on its way down - poured, or out of a glass turned over: bits of it that fall by themselves (RpStream.cs), drawn see-through (PictureFrames.cs). |
 | `PropRig` | `RpRig.cs` | Static geometry, sockets, container profile, and animation metadata loaded for one RP prop type. |
@@ -931,6 +942,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `PropTurns` | `PropTurns.cs` | How a thing is turned: stood up, or from two ways of its own to two others. |
 | `PropWait` | `PropDoings.cs` | One of each at a time. |
 | `PropWaits` | `PropDoings.cs` | Tracks pending two-prop or sequential actions waiting on model load, lighter lighting, or cigar cutting. |
+| `PropWishes` | `PropWishes.cs` | What you've picked before its files were here: taken once they are, if you still want it. |
 | `Props` | `RpProps.cs` | RP props: drinks, smokes, flowers, a microphone, a camera... held, put down, poured, drunk from. |
 | `PropsDrawn` | `PropsDrawn.cs` | (The bone update) each prop put where it is: in the hand as that's ended up, or where it was put down - with what's in it, on it, hanging off it. |
 | `PropsFrame` | `PropsFrame.cs` | What goes on with the props in a frame, and in what order: in the UI's step who's gone, what's put away, whose have a model; in the bone update the heads, the arms ... |
@@ -1522,6 +1534,8 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `Consents` | `ConsentPrompt.cs` and others | Queues and displays pair permission prompts and stores once, always, or denied consent rules across interactions. |
 | `DangleWindow` | `Dangle.cs` | Window for toggling loose limbs, choosing the dangle physics style, and adjusting per-part limpness. |
 | `FaceCaptureWindow` | `FaceCapture.cs` | Dev window for cycling held face poses on your character and logging captured face deltas. |
+| `FetchBubble` | `FetchBubble.cs` | On the screen: the bubble that says props are being downloaded, with the one that's coming in it. |
+| `FetchMarks` | `FetchMarks.cs` | In a window: which props are still to come, and how far they are. |
 | `FightWindow` | `FightDraw.cs` | Draws the draggable fight action bar, knockout countdown overlay, overhead bars, and fight invite prompts. |
 | `FireMenuWindow` | `FireMenuWindow.cs` | A rocket or a battery: what it does, in which colours, how high. |
 | `FireProps` | `FireProps.cs` | What the props ask of a firework or a sparkler. |

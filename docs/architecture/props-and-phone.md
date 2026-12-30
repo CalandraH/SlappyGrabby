@@ -114,11 +114,28 @@ Three orders matter:
 
 `SlappyProps` holds the simulation without the game (`PropScene`, `Prop`, `PropRig`, `PropFiles`, `PropBaker`, `HoseRope`, `BodyRoom`, `EffectCues`). `GrabbySlappy` owns the game integration: bone posing, rendering, UI and pair sync.
 
-Every prop is described by a `PropRig` loaded from `rigs.json` in the prop pack (`PropPack`). It says its `Kind` (such as `drink`, `smoke`, `food`, `bag`, `ball`, `rope`), grip anchor, bounding box, bone geometry and asset paths.
+Every prop is described by a `PropRig`, read from `Props/catalog.json` beside the plugin (`PropPack`). It says its `Kind` (such as `drink`, `smoke`, `food`, `bag`, `ball`, `rope`), grip anchor, bounding box, bone geometry and asset paths.
+
+**The model files are not in the plugin.** They are downloaded, one file for each prop, from a release of their own on GitHub. `Props/props.list` comes with the plugin and says which ones this version wants: a prop's type, an id made out of its files' contents, how big the piece is, and its SHA-256. So a prop that has not changed keeps its id, and nobody downloads it again.
 
 | Class | File | What |
 |---|---|---|
-| `PropPack` | `source/PropPack.cs` | Loads `rigs.json` in the background, validates prop types, writes the variant `.mtrl` and `.mdl` paths for looks. |
+| `PropList` | `source/PropList.cs` | The list: which props' files this version wants. |
+| `PropPiece` | `source/PropPiece.cs` | Makes the id out of a prop's files. |
+| `PropShelf` | `source/PropShelf.cs` | The folder `rpprops` in the plugin's settings: which are here, unpacking, taking over what an older version left, tidying. |
+| `PropDownload` | `source/PropDownload.cs` | One file from the internet, gone on with where it stopped. No limit on how long it takes, only on silence. |
+| `PropFetch` | `source/PropFetch.cs` | Which comes next: what you ask for, what somebody near you uses, then the rest, small ones first. When to try again. |
+| `PropWishes` | `source/PropWishes.cs` | What you picked before it was here, taken once it is. |
+| `FetchBubble` | `source/FetchBubble.cs` | The bubble on the screen that says so till all are here. |
+| `FetchMarks` | `source/FetchMarks.cs` | The line at the top of the RP Props and Games windows, and the marks on their buttons. |
+
+`PropPack.Has` asks whether something is a prop, `PropPack.Here` whether its files are on this computer. `Props.Equip` refuses one that is not here and asks for it (`PropPack.Want`): a pair's is asked for again each frame and so appears by itself, yours is done by `PropWishes`. The step `props to come` on `UiOn` begins the downloads, ten seconds after logging in and with no window open. In a fight and in a duty only what somebody asks for is downloaded.
+
+**To add or change a prop:** build its files into the models' zip as before, then `dotnet run -c Release --project tools/PropPieces -- split <RpProps.zip> props source/Props`. It writes a piece for what is new or different, and the list. Put the new pieces into the release `props`, then commit the list. The models themselves are not in git. `publish.yml` looks whether every piece is up before the zips go out (`tools/props_release.sh`) and publishes nothing if one is missing.
+
+| Class | File | What |
+|---|---|---|
+| `PropPack` | `source/PropPack.cs` | Reads the catalog in the background, validates prop types, has their files fetched, writes the variant `.mtrl` and `.mdl` paths for looks. |
 | `PropFiles` | `source/RpFiles.cs` | Builds the material and model variants of each look, with cloudy drink textures and shatter pieces. |
 | `Props` | `source/RpProps.cs` | Owns the live `PropScene`, the map of items, slot allocation, lifecycle events and the backoff after errors. |
 | `RpItem` | `source/RpProps.cs` | One active prop. |
@@ -141,7 +158,7 @@ Every prop is described by a `PropRig` loaded from `rigs.json` in the prop pack 
 
 **A prop from start to screen:**
 
-1. `Props.Equip` checks `PropPack.Ready`, takes a slot from `PropSlots`, creates the `Prop` in `PropScene`, fires `Props.Taken` and registers the `RpItem`.
+1. `Props.Equip` checks `PropPack.Ready` and `PropPack.Here`, takes a slot from `PropSlots`, creates the `Prop` in `PropScene`, fires `Props.Taken` and registers the `RpItem`.
 2. On `UiOn`, the step `rp props` runs pairs' news, `PropsFrame.Update` (room budgets, visibility, `PropsKept.Take`) and the dev bench.
 3. On `Bones`, `PropsFrame.Pose` advances `PropScene.Tick`, poses arms (`PropHands`), places the models (`PropsDrawn.Place`) and writes their bones (`PropBones.Put`).
 4. On `Drawn`, `PropHands.RecordRpHeads` and `PropHands.RecordRpHands` record where heads and hands were drawn.
@@ -169,7 +186,7 @@ Between zones `PropsKept.Keep` keeps what is held, at the mouth or worn. Mouth a
 - `PropRoom.None` drops far pair stand-ins when the object table is full.
 - The dev bench stops spawning when there is no room for skeletons or frames stay slow.
 
-**Test suites:** `Props`, `PropTake`, `PropModels`, `FrameSteps`, `StopAll`, `Garbage`, `Gone`, `OwnObjects`, `Structure`.
+**Test suites:** `Props`, `PropFetch`, `PropTake`, `PropModels`, `FrameSteps`, `StopAll`, `Garbage`, `Gone`, `OwnObjects`, `Structure`.
 
 ---
 
