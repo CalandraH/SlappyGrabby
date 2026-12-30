@@ -136,7 +136,7 @@ The suite Contracts holds all this. `Wire.cs` runs one thing at a time and compa
 An answer comes from three places, in this order:
 
 1. **A no.** After "Deny" the same question is not asked again for a while, whatever the pair's plugin does.
-2. **A yes for this once.** It ends a moment after the thing itself has ended. If the connection drops, or the pair is redrawn, the same character at the same place gets it back for a few seconds (`OnceAgain`).
+2. **A yes for this once.** Most permissions end a moment after the interaction. If the connection drops or the pair is redrawn, the same character at the same place can get them back for a few seconds (`OnceAgain`). A kiss lasts only while the pair keeps kissing you. Releasing, switching targets or losing the pair ends that permission immediately.
 3. **The permission kept.** `PairList.Chosen` looks at the pair's own ticks (`SyncPair`), then at those of an auto pair (`AutoPairPref`), then at the defaults for everyone.
 
 "Always" sets the tick of that pair. For an auto pair the choice is kept with the character, together with a mark that it is their own (`OwnHands`, `OwnLeash` and so on), so that later changes of the defaults do not touch it.
@@ -149,6 +149,7 @@ Rules:
 - **For somebody who isn't your pair, only their own plugin's word counts.** `LeashTakenBy`, `TouchRefused` and `HairRefused` pass it on, so that what one refuses isn't seen by anyone else either.
 - **With the 18+ options hidden, DPS, undressing, toys, 18+ leashes and being carried upside down are refused**, not asked about (`DeclinesDps`, `DeclinesUndress`), since the question itself would show them. An 18+ leash or carry goes on without a question only where both its own tick and the 18+ one allow it.
 - While you are passed out, kisses and DPS are not accepted, whatever is ticked.
+- `KissControls.ReceiveKiss` checks each state for a change of target, including a missing `ks`. Moving the kiss on the same person keeps the answer. STOP ALL replaces the answer with a refusal (`kyn`) for every current kiss on you, including those allowed by a saved tick.
 - `EndOneTimePermissions` belongs to STOP ALL: every yes for once ends, ticks stay.
 - `ConsentsForget` ends everything on logout and when turned off.
 
@@ -220,6 +221,8 @@ Say a feature `Glow` wants pairs to see its colour.
 | `Gpose.…` | Links, actors and settings of a posed scene, and the event `Gpose.Changed` | `GposeLinks`, `GposeActors`, `ActorSettings` |
 | `Anim.…` | Animations started together with pairs | `AnimationSync` |
 | `Heart.…` | The climax heart | The hearts |
+
+`Heart.Splash` is an optional local event with two floats (cum strength, squirt strength). Each is 0 for absent or up to 1 for a pulse. Only actors held by Animation Sync contribute. The heart forwards both together during the UI step while adult UI is enabled, even with its own HUD hidden. These are display strengths. Without external fluids, normal climax timing can supply them even when world fluids are disabled. No actor identity or relay message is involved.
 
 - A gate called from another thread than the game's returns its safe answer and does nothing. Only gates added with `anyThread` answer there. They may read only what is safe on any thread.
 - An error in a gate never reaches the caller. It is logged, and the safe answer is given.
