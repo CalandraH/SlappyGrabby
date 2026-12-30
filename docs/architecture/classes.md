@@ -309,6 +309,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 
 | Class | File | What it is for |
 |---|---|---|
+| `BodyState` | `BodyState.cs` | What the game says somebody is doing with all of them: swimming, jumping, running fast, stood in high shoes. |
 | `CarryFit` | `Carry.cs` | Where the holding hands go, for one carry - worked out once by the one who carries (the spots found on the other's actual skin) and sent along, so nobody else has to ... |
 | `CarryPair` | `Carry.cs` | Published frame snapshot of one active carry between a carrier and carried actor for the bone poser. |
 | `DpsLink` | `DpsLinks.cs` | One DPS going: whose (From: the shaft's - or whoever's touched by that hand, licked by that mouth) into whose spot (On: the hand's, the mouth's owner). |
@@ -1145,7 +1146,6 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `Bellies` | `BellyFill.cs` | Come in your butthole: your belly swells with it - a bit more each time, up to full - and stays that way till you push it out (the heart's Push out) ... |
 | `BodyAims` | `BodyView.cs` | Reads and describes DPS hole aim targets and measured spot offsets for the body view overlay. |
 | `BodyProjection` | `BodyView.cs` | APE's body, its measurements and the triangles to draw, farthest first. |
-| `BodyState` | `BodyState.cs` | What the game says somebody is doing with all of them: swimming, jumping, running fast, which pose they stand in. |
 | `BorrowedCamera` | `BorrowedCamera.cs` | The game's camera while one of the games turns it its own way, and what it was before: put back as it's done with. |
 | `BoxedGlass` | `BoxedGlass.cs` | A bottle that's a box with rounded corners up to its shoulders and round at its neck: its profile's radius is half its narrow side ... |
 | `Cages` | `Cages.cs` | Chastity cages: a gear piece picked for one (by body part, like the undress list), its hole and drip point set off the hips ... |
@@ -1281,6 +1281,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `SoapBubbles` | `SoapBubbles.cs` | Soap bubbles: blown up on a wand's ring, let go of, carried off by the air, gone. |
 | `SoundFx` | `SoundFx.cs` | Room for the sounds: the clips are dry - the game's own sounds go through its engine and come out with a space around them. |
 | `Sounds` | `Sounds.cs` | Sounds: short clips built into the plugin (Sounds/\*.wav, embedded in the dll), mixed and played by the plugin itself (NAudio) - quieter with distance ... |
+| `SoupKitchen` | `SoupKitchen.cs` | A bowl of soup made as one is: a pot of it put down where you click, then ladled into the bowl till that's full. |
 | `Sparks` | `Sparks.cs` | How a sparkler and a firework burn down, and the arms that hold, wave and light them. |
 | `Splats` | `Splats.cs` | What bursts as it hits something: a tomato, all red; a snowball, in a puff. |
 | `SpotShifts` | `SpotShifts.cs` | How far somebody's spots, as measured on their body, are from where the bones that two are lined up by have them. |
@@ -1592,6 +1593,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `ActorPresetsWindow` | `ActorPresetsWindow.cs` | The actor presets as the player sees them: in the spawn menu, and in a window where they're edited. |
 | `ActorsPanel` | `ActorsPanel.cs` | Slide-out drawer on the DPS window for spawning, targeting, offsetting, and posing local actors. |
 | `Around` | `Around.cs` | What stands about that isn't a game, but takes more of somebody than a hand: to ride, to sit on, to cook at. |
+| `AroundHud` | `AroundHud.cs` | What there's to do about what has all of you, at the top of the screen for as long as it does: off a ride, up from a seat, out of handcuffs. |
 | `BallKeys` | `BallKeys.cs` | The little panel with the keys while a ball or a dart is aimed. |
 | `BalloonProps` | `PartyBalloons.cs` | What the props ask of a balloon on a string. |
 | `BodyCommands` | `BodyCommands.cs` | What's typed about your body: hard or soft, cum and what else runs, how full your belly is. |

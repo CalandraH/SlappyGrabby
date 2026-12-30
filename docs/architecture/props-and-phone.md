@@ -283,7 +283,7 @@ Props can be put down on any visible flat surface from `PropsWindow`, `PropBubbl
 - `PropOwners.RpCountAbove` makes a new key when the touch count reaches the most a pair can be told (`RpNumbersUnder`).
 - A game (`PropScene.Fixture`) is dragged by its ghost alone (`PlacedProps.OnlyGhost`), so that what's under the mouse can be seen: `SurfaceLook.StandFor` finds housing furniture that has no collision too. A hoop or a dart board dragged onto a wall hangs there at the mouse's height (`BallGame.RpHangs`); a hoop has the pose `BallShapes.Hung` then, which older versions refuse.
 - A pool table put up near a house's own billiard table takes its place (`PoolPlace`, `HouseTables`): as big, let into the floor, and that one isn't drawn meanwhile. Every screen finds that by where the table stands, nothing is sent.
-- With the mouse only resting on a prop its clicks are kept from the game, the wheel isn't (`MouseOwner.PassWheel`, `PhoneMouse`).
+- With the mouse only resting on a prop its clicks are kept from the game, the wheel isn't (`MouseOwner.KeepClicks`, `PhoneMouse`). ImGui isn't asked to have the mouse then: Dalamud hooks the game's own message loop, so it would take the wheel before the window, or anything put on it, saw it.
 - `SurfaceLook` rests when the overlay can't look, and collision is used until it can.
 
 **Test suites:** `SurfaceLook`, `Props`, `Gone`.
@@ -363,6 +363,10 @@ What is used without being played is made by `Around`, a part of `GameHub`. Each
 | `PartyKinds`, `PartyDyes`, `PartyShapes`, `PartySounds` | the file of that name | How each is held, coloured, thrown and heard. The older lists ask there. |
 | `BallReturns`, `Splats` | the file of that name | The tennis ball that's caught again, and what bursts. |
 
+- A model that has moving parts and no more than sixteen bones has them from its `TableGame.Parts` (`PropsDrawn.Parts`): wheels, a laptop's lid, handcuffs. Null: as it's made.
+- A whole body is put by `WholeBody`, from the bones as the game has them (`StartOf`), and told to `KissBones.KissDone`: the face, the hair and the ears are skeletons of their own and stay behind otherwise.
+- High shoes (`BodyState.Lift`) lower what's ridden and what's sat on under somebody, not them.
+- Soup is made by `SoupKitchen`: a pot of it is put down, the bowl's filled with the ladle. Which glass a drink fits is `Recipe.Fits`.
 - What stands on a tray or is ridden keeps the place it was put down at (`Prop.PutAt`). Only where it's drawn is worked out anew each frame, on every screen, so nothing is sent for it.
 - What pairs are told of all this is `AroundSaid`, read and written by `Around`.
 - Whoever rides or sits is posed as far as what they're on is drawn (`Unseen.SatWithin`).
