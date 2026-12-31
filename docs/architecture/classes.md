@@ -896,6 +896,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `PhoneFlipCamera` | `PhoneFlipCamera.cs` | Experimental camera hook (currently unwired) that overrides the selfie view matrix so the horizon rolls with flips. |
 | `PhoneGlide` | `PhoneGlide.cs` | A pair's phone between what they say of it (~10 times a second): played back a moment late, going from each spot to the next in the time it took them ... |
 | `PhoneHolder` | `PhoneMotion.cs` | Per-actor arm rise, hand-swap, spine twist, gaze, and selfie-stick pose state while holding a phone. |
+| `PhoneInUse` | `PhoneInUse.cs` | A phone that's scrolled or typed on: how the hand has it then, and where that's been moved to. |
 | `PhoneLight` | `PhoneLight.cs` | The phone's light: a light only you see (made on your own game, nothing sent), on the phone while its camera's up - your face lit in a selfie like a phone screen / ring light ... |
 | `PhoneModel` | `Phone.cs` and others | Constants, grip geometry, and angle-unwrapping helpers for the handheld phone and selfie stick models. |
 | `PhoneMouse` | `PhoneMouse.cs` | What's kept of the mouse from the game: the selfie's right button, and the wheel while the crouch key's held. |
@@ -1098,7 +1099,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | Class | File | What it is for |
 |---|---|---|
 | `SeatEmotes` | `SeatEmotes.cs` | Lets somebody who's held in a way of sitting do an emote. |
-| `SeatMotion` | `SeatMotion.cs` | What goes on with somebody who sits, from frame to frame: an emote from the hips up over the way they sit, their eyes on whoever they've picked. |
+| `SeatMotion` | `SeatMotion.cs` | What goes on with somebody who sits or rides, from frame to frame: an emote over the way they sit, from the hips up or with all of them, their eyes on whoever they've picked. |
 | `SeatPlace` | `SeatSpots.cs` | Where somebody sits, in the seat's own metres: the point under their hips, which way they look (round its middle), what's under their feet, how high the cushion under them is ... |
 | `SeatSpots` | `SeatSpots.cs` | Works out where on a chair or in a tub somebody of that size goes. |
 
@@ -1607,6 +1608,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 |---|---|---|
 | `SeatBodies` | `SeatBodies.cs` | Whoever's sat on a chair, in a tub, as they're drawn: on their place on it. |
 | `SeatPanel` | `SeatPanel.cs` | A small window to move yourself about on what you sit on. |
+| `SeatPoseMenu` | `SeatPoseMenu.cs` | How you sit, all of it in one menu under its button: which way, in the water or up on the rim, where your arms go, whether an emote has your legs too. |
 | `SeatProps` | `SeatProps.cs` | What the props ask of a chair, a hot tub. |
 | `Seats` | `Seats.cs` | What there is to sit on, a garden chair, a hot tub: who sits where on it, getting up, what pairs are told. |
 
