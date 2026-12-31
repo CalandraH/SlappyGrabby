@@ -1115,6 +1115,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | Class | File | What it is for |
 |---|---|---|
 | `SeatEmotes` | `SeatEmotes.cs` | Lets somebody who's held in a way of sitting do an emote. |
+| `SeatFree` | `SeatFree.cs` | Somebody sat who's asked for none of it to be held: whatever the game plays on them goes on as it is, hips, legs, arms and all, and only where they are is the seat's. |
 | `SeatMotion` | `SeatMotion.cs` | What goes on with somebody who sits or rides, from frame to frame: an emote over the way they sit, from the hips up or with all of them, their eyes on whoever they've picked. |
 | `SeatPlace` | `SeatSpots.cs` | Where somebody sits, in the seat's own metres: the point under their hips, which way they look (round its middle), what's under their feet, how high the cushion under them is ... |
 | `SeatSpots` | `SeatSpots.cs` | Works out where on a chair or in a tub somebody of that size goes. |
@@ -1569,7 +1570,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `PoolCamera` | `PoolCamera.cs` | The camera while it's your shot: down along the cue, or from above. |
 | `PoolHide` | `PoolHide.cs` | Whoever's in the way of your shot, out of the picture for as long as that takes. |
 | `PoolHud` | `PoolHud.cs` | What's on the screen of a game of pool: the panel, the cue ball from above, the lines on the cloth. |
-| `PoolLook` | `PoolLook.cs` | How a pool's set (Prop.Pose; its lights: Prop.Lit): its lights go slowly from one colour to the next, how deep it looks. |
+| `PoolLook` | `PoolLook.cs` | What there's to set on a pool: its lights (Prop.Lit). |
 | `PoolNear` | `PoolNear.cs` | The cue as it's aimed, told right away between those who are close to the table. |
 | `PoolPlace` | `PoolPlace.cs` | Where a pool table of yours stands, and how big it is there: on the floor, on something, or in the place of a house's own billiard table. |
 | `PoolProps` | `PoolProps.cs` | What the props ask of a pool table. |
@@ -1791,8 +1792,8 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `PairList` | `AutoPair.cs` and others | Loads and saves per-character sync keys, direct pair lists, trusted codes, and auto-pair preferences. |
 | `PerfWindowView` | `PerfWindow.cs` | /slappy perf: the last few hundred frames as bars - ours in colour at the bottom, the rest grey, spikes in the colour of what they came from - and the last spikes said in words. |
 | `PluginTip` | `PluginTip.cs` | Keep the styling local to the tooltip, including tooltips opened from disabled controls. |
-| `PoolLights` | `RoomView.cs` | What colour a pool's lamps are now: its water's, or slowly from one to the next, the same on every screen. |
-| `RoomView` | `RoomView.cs` | What your camera's in: under a pool's water or a tub's, or in a sauna full of steam; and a pool that's set to look deep. |
+| `PoolLights` | `RoomView.cs` | What colour a pool's lamps are: its water's. |
+| `RoomView` | `RoomView.cs` | What your camera's in: under a pool's water or a tub's, or in a sauna full of steam; and the water of one near you. |
 | `SaunaProps` | `Saunas.cs` | What the props ask of a sauna. |
 | `Saunas` | `Saunas.cs` | A sauna: how hot, how much steam, the ladle and the stones, its door; which of its walls are out of the way for whoever looks in. |
 | `ServerInfoBar` | `ServerInfoBar.cs` | The game's server info bar (top right): how many pairs are near you - an X while sync isn't connected or the plugin's off. |
