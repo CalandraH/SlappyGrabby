@@ -492,6 +492,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 
 | Class | File | What it is for |
 |---|---|---|
+| `ArmDemand` | `ArmDemand.cs` | Whose bodies the arms are to have ready: those a hand needs, and the one the mouse rests on, whose making is stopped once it's no longer wanted. |
 | `ArmJoints` | `ElbowPulls.cs` | An arm as posed (model space), and its elbow's way off the line from the shoulder to the wrist (the chest's frame). |
 | `ArmNeeds` | `ArmNeeds.cs` | What the arms (Arms) ask about somebody and don't know themselves: what else has hold of them this frame. |
 | `Arms` | `ArmCores.cs` and others | Solves and blends collision-free arm poses, skin holds, grasps, and elbow handles for hands and props. |
@@ -1200,7 +1201,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `BallShapes` | `BallShapes.cs` | What the balls, the hoop, the darts and the board are like to throw and to throw at, how a ball gets to a hoop, a dart to a board, what that's worth. |
 | `Balloons` | `Balloon.cs` | Simulates and poses characters floating like balloons on a leash or drifting away when released. |
 | `BasinShape` | `BasinShape.cs` | A pool's outline from above, in its own metres: a rectangle with round corners, all the way to a circle. |
-| `Bellies` | `BellyFill.cs` | Come in your butthole: your belly swells with it - a bit more each time, up to full - and stays that way till you push it out (the heart's Push out) ... |
+| `Bellies` | `BellyFill.cs` | Eases the combined fill level onto the belly bones used for depth swelling. |
 | `BlobSlot` | `BlobSlot.cs` | Keeps a drop on the same mesh when other drops merge or disappear. |
 | `BodyAims` | `BodyView.cs` | Reads and describes DPS hole aim targets and measured spot offsets for the body view overlay. |
 | `BodyProjection` | `BodyView.cs` | APE's body, its measurements and the triangles to draw, farthest first. |
@@ -1340,6 +1341,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `Reactions` | `React.cs` | The whole body taking a DPS impact, along with the jiggle: the hips jolt the way they're pushed (round the point between the hip joints - the legs and feet stay where they are ... |
 | `RecordedSounds` | `RecordedSounds.cs` | The DPS's own sounds as they were recorded: each one .ogg in the dll with all its takes one after another, and a list beside it saying where each starts and how long it is ... |
 | `RefusedBy` | `RefusedBy.cs` | Whose something somebody has turned off - "\*": everyone's but those allowed. |
+| `ReleasePlan` | `ReleasePlan.cs` | Bounds a measured push-out even if its sender disconnects before letting go. |
 | `SaunaLook` | `Saunas.cs` | How a sauna's set (Prop.Pose): dry and hot, or full of steam. |
 | `ShaftAfter` | `ShaftAfter.cs` | What's done to a shaft's joints after us - Customize+ and the like - learnt from how they're drawn against how we left them ... |
 | `SharedClimax` | `SharedClimax.cs` | The climax sequence of a DPS (TimelineSequence.cs) is played by everyone in it, as their animations go together - but it's the climax of whoever pressed their heart ... |
