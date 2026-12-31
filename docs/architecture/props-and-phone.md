@@ -379,6 +379,25 @@ What is used without being played is made by `Around`, a part of `GameHub`. Each
 - Something lower than an arm gets: `Down` (`SceneDishes`) says each frame where the wrist's to be, and they bend down to that (`StandingBody.Reaches`), on every screen. What `PartyKinds.Bends` names is put down and taken up off the floor that way too (`PutWrist`, `LowWrist`).
 - A prop that's just been taken out is seen only once the hand is nearly up with it (`PropsFrame`), and one that stands upright stays upright on its way to the hand (`PropWay.Upright`).
 
+#### Pools, tubs, the sauna, the campfire and the dinner table
+
+All of it is `Around`'s too. What a model has beyond the usual fields (where the water is, the foam, a room, the fire, a cloth) is `PropRig.Garden` (`GardenRig`), read from the catalog.
+
+| Class | File | What |
+|---|---|---|
+| `Pools`, `Swimmers`, `SwimBodies` | the file of that name | A pool has nothing solid to it: whoever's root is within its outline (`BasinShape`) is in it, on every screen, with nothing said about it. `SwimSaid` only tells how they like to be in there and what they jumped in like. Going over its side is drawn: a moment before the game walks them through it, by how fast they go. |
+| `WholeStance`, `WaterPoses` | the file of that name | A whole body out of a few numbers (hips, back, where each hand and foot is), measured from its own bones, so it fits any size. `WaterPoses` has the swimming, floating, jumping and lying ones. |
+| `LoungeBodies`, `FloatProps` | `LoungeBodies.cs`, `SwimProps.cs` | Lying on something: a sun lounger, a mattress, in a ring. A float is a seat (`Seats`) that drifts by the clock, the same everywhere. |
+| `TubLook`, `TubFoam`, `TubShape` | `TubLook.cs`, `BasinShape.cs` | A tub's table and foam, and how it goes round: a square one's water slides instead of turning, or its corners come out through the sides. |
+| `RoomView`, `PoolLights` | `RoomView.cs` | What's laid over the picture under water, in steam, and where a pool is to look deeper than it is (`RoomFrame`, `Room.hlsl` in Aftertouch). One room at a time: the one the camera is in, else the nearest deep pool. |
+| `Saunas`, `SaunaProps` | `Saunas.cs` | Dry or full of steam, the stove, the ladle, the door. Its skin is in six pieces: those between your camera and you aren't there while you sit in it. `Saunas.Way` is the way in: by the door. |
+| `Campfires`, `CampfireProps`, `RoastSaid` | the file of that name | The fire, logs on it, marshmallows over it. When a roast began is told once, as a time of day, never as "so many seconds ago": that would be another word every tenth of a second. |
+| `GardenActs` | `GardenActs.cs` | What's done once (a log thrown, the ladle), by anybody, told by a count. |
+| `Blankets`, `StringLights`, `DinnerProps`, `WetSkin` | the file of that name | A blanket round one or two, lights on a wire, a table for two to eight, skin that's wet or hot. |
+
+- Whoever holds something that belongs to what stands there (a ladle, a stick) has to be named in `TableGame.Owners`, or nobody asks for their arms.
+- What a pool, a tub or a sauna is set to is in `Prop.Pose`, so it's told like any other pose: `PoolLook`, `TubLook`, `SaunaLook`, `DinnerLaid` read and write it.
+
 - A game takes the camera with `BorrowedCamera.Take` and gives it back with `Back`. It never keeps the camera's address itself: after a loading screen or a logout that camera is gone.
 - The layer below asks every game at once through an interface that `GameHub` answers: `IEveryGame` (the frame, the bones, the mouse) and `IPlayersStand` (how a player stands, for `StandingBody`).
 - What the rules of each card game do is beside `CardGame`: `PokerPots`, `BlackjackRules`, `RouletteRules`.
@@ -396,7 +415,7 @@ What is used without being played is made by `Around`, a part of `GameHub`. Each
 - How a player's body does it is asked of APE: elbows and knees `TwoBone.Toward`, the bend over a shot `BodyReach.PitchForReach`, the fingers on the cloth `HandShapes.Lay`.
 - A new game is a class that inherits `Game`, a field and a place in `Join`, `Step`, `Off`, `Say` and `Hear` of `GameHub`, and a suite of checks in `tests/Games`.
 
-**Test suites:** `Games`, `Camera`, `StopAll`, `Contracts`.
+**Test suites:** `Games`, `Camera`, `StopAll`, `PoolShape`, `Contracts`.
 
 ---
 
