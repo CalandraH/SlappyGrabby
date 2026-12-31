@@ -1661,6 +1661,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `SeatPanel` | `SeatPanel.cs` | A small window to move yourself about on what you sit on. |
 | `SeatPoseMenu` | `SeatPoseMenu.cs` | How you sit, all of it in one menu under its button: which way, in the water or up on the rim, where your arms go, whether an emote has your legs too. |
 | `SeatProps` | `SeatProps.cs` | What the props ask of a chair, a hot tub. |
+| `SeatShare` | `SeatShare.cs` | More than one on the same place: whoever comes after sits or lies beside who's there, and moves over from that as they like. |
 | `Seats` | `Seats.cs` | What there is to sit on, a garden chair, a hot tub: who sits where on it, getting up, what pairs are told. |
 
 ### Settings
