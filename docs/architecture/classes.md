@@ -1195,6 +1195,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `Balloons` | `Balloon.cs` | Simulates and poses characters floating like balloons on a leash or drifting away when released. |
 | `BasinShape` | `BasinShape.cs` | A pool's outline from above, in its own metres: a rectangle with round corners, all the way to a circle. |
 | `Bellies` | `BellyFill.cs` | Come in your butthole: your belly swells with it - a bit more each time, up to full - and stays that way till you push it out (the heart's Push out) ... |
+| `BlobSlot` | `BlobSlot.cs` | Keeps a drop on the same mesh when other drops merge or disappear. |
 | `BodyAims` | `BodyView.cs` | Reads and describes DPS hole aim targets and measured spot offsets for the body view overlay. |
 | `BodyProjection` | `BodyView.cs` | APE's body, its measurements and the triangles to draw, farthest first. |
 | `BoneBlend` | `BoneBlend.cs` | From one way a body is to another with every bone as long as it is: each turned on what it hangs on. |
@@ -1239,6 +1240,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `FireState` | `FireState.cs` | What a firework or a sparkler is set to do, and what it's at. |
 | `FloatsApart` | `FloatsApart.cs` | What floats in the same water keeps out of each other's way: each is a bar with round ends, seen from above, and two that would overlap move over by half of it each. |
 | `FloorDebug` | `FloorDebug.cs` | /slappy test floor: what you're standing on, as the cum sees it - drawn round you while it's on (again: off). |
+| `FloorDrops` | `FloorDrops.cs` | Joins fresh floor shots to nearby drops in the same look, leaving drips and push-out pools to their own growers. |
 | `FloorWords` | `FloorProbe.cs` | What's under a character, as the game keeps it in the movement part of one (seen walking in and out of water): in shallow water 0x598 goes 7004 -\> 3C0D ... |
 | `FluidClean` | `FluidClean.cs` | Cleaning up: every liquid there is, each asked in turn. |
 | `FluidPick` | `FluidPick.cs` | Where the fluids come out, clicked on your own skin (the DPS dev window's Pick): squirting - a spot at the pussy; milk - a spot on one breast (the other mirrored). |
