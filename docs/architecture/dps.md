@@ -204,6 +204,7 @@ This group runs giver, receiver, solo, and shared climaxes, draws the floating h
 |---|---|---|
 | `Climaxes` | `source/Climax.cs`, `source/ReceiverClimax.cs`, `source/SoloClimax.cs` | Giver throb schedules, receiver wave spasms, solo buildup, climax shaft posing, and sync (`cx`, `cl`, `cla`, `cgr`, `ssq`, `rc`). |
 | `HeartSplashes` | `source/HeartSplashes.cs` | Forwards shot and squirt strengths to the playback panel. For the held cast, internal or dry pulses give white drops and body-only waves a lighter clear spray. The panel never starts world fluids. |
+| `CameInside` | `source/CameInside.cs` | In whom you or a pair have just come, and in which hole, and what pairs are told of yours (`cli`). `Ipc` passes it on as `Dps.Live.Came`. |
 | `ClimaxTimes` | `source/ClimaxTimes.cs` | Shared timing constants and wave envelope math (`ReceiverWave`). |
 | `SharedClimax` | `source/SharedClimax.cs` | Tracks whose climax a shared sequence belongs to and manages the post-climax heart cooldown. |
 | `ClimaxHearts`, `HeartArt` | `source/ClimaxHeart.cs`, `source/HeartRequests.cs` | Floating heart HUD, embedded heart textures, clean-up sync (`cc`), IPC button queries (`Ask`, `QueuePress`), and partner heart requests (`HeartRequests.cs` is part of `ClimaxHearts`). |
@@ -365,6 +366,7 @@ All eight frame step lists (`Tick`, `Bones`, `Drawn`, `UiFirst`, `UiTurnOff`, `U
 | `jg`, `jgd`, `jgs`, `jgr`, `mo`, `ho`, `hg`, `bf`, `tj` | `JiggleSync`, `Bellies` | `source/Jiggle.cs`, `source/React.cs`, `source/BellyFill.cs` | Jiggle strengths/styles, belly depth/fill, body recoil, mouth/oral/BJ audio, hole open/gape, and titjob tuning. |
 | `mn`, `pl` | `Voices`, `Plaps` | `source/Voices.cs`, `source/Plaps.cs` | Moan voice bank/volume/rate and plap sound family/boost/echo. |
 | `cx`, `cl`, `cla`, `cgr` (`cg`), `ssq`, `rc`, `cc` | `Climaxes`, `ClimaxHearts` | `source/Climax.cs`, `source/ReceiverClimax.cs`, `source/SoloClimax.cs`, `source/ClimaxHeart.cs` | Heart press, climax start/inside, aimed cum, group shots, solo sequence, receiver climax, and clean-up counter. |
+| `cli` | `CameInside` | `source/CameInside.cs` | In whom and where the climax counted in `cl` began: count, the receiver's hash, spot. For `Dps.Live.Came`. |
 | `cs`, `csp`, `fd`, `fd2`, `hd`, `lq`, `pdl`, `kcv`, `kcp`, `kcr` | `FluidLooks`, `Flood`, `Drips`, `Jets`, `Puddles`, `KeptFluidSync` | `source/CumStyle.cs`, `source/CumFlood.cs`, `source/DripTest.cs`, `source/FluidSync.cs`, `source/DripPuddle.cs`, `source/CumKeepSync.cs` | Cum style/splats, flood push-out, hole drips, squirt/milk starts and look, puddles, and packed kept-cum pieces. |
 | `gt`, `mk` | `GrabTits`, `MilkKey` | `source/GrabTits.cs`, `source/MilkKey.cs` | Grab Tits target and climax counter; breasts currently milked by hand. |
 | `rtg`, `rtp`, `rts`, `rtr`, `rtk`, `rtn` | `ToyRemoteSync`, `ToyRemote` | `source/RemoteToy.cs` | Wearable toy gear, position offsets, body shake strength, active remote control, and remote accepts/denies. |
