@@ -608,6 +608,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `CumGroup` | `CumGroup.cs` | A group without a DPS: pairs you've added (or who added you) - nothing in anything, just together: each one's shots land on the others, however far (within sight) ... |
 | `CumStrand` | `CumStrands.cs` | One five-point rope of flying and skin-pinning cum fluid emitted from a shaft tip. |
 | `CumStyle` | `CumStyle.cs` | Each one comes their own way: how thick, how much, how far, how thick the ropes, drops or ropes only, how scattered - your Cum settings for yours ... |
+| `CumZones` | `CumZones.cs` | What's on your own body, while you're on the way to another zone or world with it (Cum settings: Stays on you through zone changes). |
 | `Flood` | `CumFlood.cs` | The flood (Cum settings, /slappy flood): the hole opens and it pours out of it - a stream, heavy and slow, in a few gushes, falling under its own weight to the floor ... |
 | `FluidLooks` | `CumStyle.cs` and others | Whose look a liquid has, how much of it there may be, and which stand-ins a look has now (CumLooks.cs). |
 | `FluidTypes` | `CumStyle.cs` | Identifies fluid stand-in model types and distinguishes full cum-skeleton types from simple drips. |

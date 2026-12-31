@@ -498,6 +498,7 @@
   CumGroup
   CumStrand
   CumStyle
+  CumZones
   Dangles
   Dining
   DinnerLaid
