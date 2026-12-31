@@ -155,11 +155,19 @@ This group drives stroking and fingering hand motions, idle resting hands during
 
 **Data flow.** During `UiOn`, `HandDps.UpdateHandDps` creates and updates `HandHold` grips in `Holds` ([people.md](people.md)), publishes `Scene.Strokes`, and feeds `OwnToys.ToyStrokeNote`. `Oral.UpdateOral` publishes `Scene.Mouths`. During `Bones`, `Oral.Apply` runs inside `kiss: pose` before `DpsBender.Apply` so the shaft bends to the moved mouth; `OpenMouths.Apply` runs in `mouth` after faces. `Jiggles.Note` invokes `MouthSounds.Stroke` on mouth stroke reversals, which plays audio via `Sounds` and notifies `Faces.Impact` and `Voices.Impact`.
 
+**Hand strokes.** Amount requests a fraction of the full length (60% requests 58.8%). Base clearance and the second hand cap the travel. Against each other splits that travel in half. Linked hands edit the left speed in either tab, and the left amount when on the same target. Pairs receive the original amount. Automatic grip defaults on for each hand. Turning it off restores that hand's saved Grip from and Thumb toward. The plain and measured fits use the same lateral shift after locating the ring. The measured search weighs the chosen elbow swing and sends the fitted pose for replay.
+
+**Hand contact.** Both the local and paired grasps use APE's sliding tube. The outer fingers keep their wrap over the ends and the last bends stay while the pressure still fits. The table grip keeps its width through small measurement changes and offers the last curl to the contact test. The arm and the hand as a whole still follow the stroke.
+
+**Paired animations.** While another plugin's animation holds both (`AnimationSync.AnimHeld`), it places the bodies and moves the mouth. `Oral` gives up leaning and kneeling as soon as the animation takes both actors, including while a previous contact is easing out. The shaft still bends to the mouth, and a lick keeps its tongue and sounds. Without such a plugin, a lick does the same for two on one spot, and a bob kneels nobody there. A kneel already begun ends once the animation itself has brought the mouth down.
+
+**Mouth contact.** `Oral` gives `Leaning` the configured entry from `HoleSpots.World`. The legs aim at mid-stroke. When a hand has already brought the body down, `Oral` asks APE on approach whether a nearby target fits at kneeling height. A high target can still use a squat. The knees can still change their destination before touchdown. On the knees the face turns far enough for the deeper end, then the back carries the stroke while the head keeps its direction. `OralBobDepth` checks the resulting opening once the legs have settled. The wheel takes over at the player's chosen height, even if that leaves some depth out of reach. In a lick the nod moves the target and the sway goes into the back shape before fitting the lips.
+
 **Lifetime.** Constructed in `Plugin.cs`. Each frame `Oral`, `StrokeFollow`, `OpenMouths`, and `TongueRig` step in `Bones`, while `HandDps`, `RestingHands`, `MouthSounds`, and `HandDpsEdit` step in `UiOn`. Ending a link releases its hand holds through `HandHold.LetGo`.
 
 **Guards and failure modes.** `Oral` defers when `Kissing.InPose` owns the actor or the target is out of kneeling reach. `OpenMouths` and `TongueRig` guard against missing facial bones and Lalafell actors. `MouthSounds` skips `Tally` and giver moans when the penetrating shaft is a stand-in (`ToyPosing.IsStandIn`).
 
-**Test suites.** `HandDps`, `DpsBend`, `Sound`, `Skeleton`.
+**Test suites.** `HandDps`, `DpsBend`, `Replay`, `Leaning`, `KissHands`, `Sound`, `Skeleton`.
 
 ---
 
