@@ -1744,6 +1744,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `CommandTable` | `CommandTable.cs` | The first match wins. |
 | `CommandWords` | `SupportSettings.cs` | What's told of a command: its first word, if it's one of ours. |
 | `Consents` | `ConsentPrompt.cs` and others | Queues and displays pair permission prompts and stores once, always, or denied consent rules across interactions. |
+| `CumTicks` | `CumTicks.cs` | The ticks under the sliders of the cum settings. |
 | `DangleWindow` | `Dangle.cs` | Window for toggling loose limbs, choosing the dangle physics style, and adjusting per-part limpness. |
 | `DinnerProps` | `DinnerProps.cs` | What the props ask of a dining table. |
 | `FaceCaptureWindow` | `FaceCapture.cs` | Dev window for cycling held face poses on your character and logging captured face deltas. |
