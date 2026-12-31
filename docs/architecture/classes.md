@@ -1091,6 +1091,15 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `ScenePhones` | `ScenePhones.cs` | A phone in the hand: looked at, tapped, scrolled, held to the ear and talked into. |
 | `SceneSays` | `SceneSays.cs` | What the prop scene tells of each moment: what is heard, which hand is wanted where. |
 
+### Seat
+
+| Class | File | What it is for |
+|---|---|---|
+| `SeatEmotes` | `SeatEmotes.cs` | Lets somebody who's held in a way of sitting do an emote: the game puts the loop they're held in over any other animation, a frame after that's begun. |
+| `SeatMotion` | `SeatMotion.cs` | What goes on with somebody who sits, from frame to frame: an emote from the hips up over the way they sit, their eyes on whoever they've picked. |
+| `SeatPlace` | `SeatSpots.cs` | Where somebody sits, in the seat's own metres: the point under their hips, which way they look (round its middle), what's under their feet, how high the cushion under them is ... |
+| `SeatSpots` | `SeatSpots.cs` | Works out where on a chair or in a tub somebody of that size goes. |
+
 ### Shot
 
 | Class | File | What it is for |
@@ -1298,9 +1307,6 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `Reactions` | `React.cs` | The whole body taking a DPS impact, along with the jiggle: the hips jolt the way they're pushed (round the point between the hip joints - the legs and feet stay where they are ... |
 | `RecordedSounds` | `RecordedSounds.cs` | The DPS's own sounds as they were recorded: each one .ogg in the dll with all its takes one after another, and a list beside it saying where each starts and how long it is ... |
 | `RefusedBy` | `RefusedBy.cs` | Whose something somebody has turned off - "\*": everyone's but those allowed. |
-| `SeatMotion` | `SeatMotion.cs` | What goes on with somebody who sits, from frame to frame: an emote from the hips up over the way they sit, their eyes on whoever they've picked. |
-| `SeatPlace` | `SeatSpots.cs` | Where somebody sits, in the seat's own metres: the point under their hips, which way they look (round its middle), what's under their feet, how high the cushion under them is ... |
-| `SeatSpots` | `SeatSpots.cs` | Works out where on a chair or in a tub somebody of that size goes. |
 | `ShaftAfter` | `ShaftAfter.cs` | What's done to a shaft's joints after us - Customize+ and the like - learnt from how they're drawn against how we left them ... |
 | `SharedClimax` | `SharedClimax.cs` | The climax sequence of a DPS (TimelineSequence.cs) is played by everyone in it, as their animations go together - but it's the climax of whoever pressed their heart ... |
 | `Shatter` | `Shatter.cs` | Glass in pieces: its own model, cut up beforehand (bits.py), every piece on a bone of its own. |
@@ -1394,6 +1400,15 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `CardWalk` | `CardWalk.cs` | Your way to your seat at a card table, and whether you've sat down there. |
 | `CardWheel` | `CardWheel.cs` | The roulette table on the screen: the cloth to bet on, what's laid, the last numbers. |
 | `CardWire` | `CardWire.cs` | What's told of the card tables, and what's heard from the others at them. |
+
+### Cuff
+
+| Class | File | What it is for |
+|---|---|---|
+| `CuffHandle` | `CuffHandle.cs` | A handle on the chain of the handcuffs you have on: the hands moved by it, up and down, nearer and further. |
+| `CuffProps` | `Cuffs.cs` | What the props ask of handcuffs. |
+| `Cuffs` | `Cuffs.cs` | Handcuffs, on your own wrists: before you or behind your back, where you've set them. |
+| `WareProps` | `Cuffs.cs` | What the props ask of a candle, a plate, a tray: what a click on one that stands there does. |
 
 ### Dev
 
@@ -1662,8 +1677,6 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `CommandTable` | `CommandTable.cs` | The first match wins. |
 | `CommandWords` | `SupportSettings.cs` | What's told of a command: its first word, if it's one of ours. |
 | `Consents` | `ConsentPrompt.cs` and others | Queues and displays pair permission prompts and stores once, always, or denied consent rules across interactions. |
-| `CuffProps` | `Cuffs.cs` | What the props ask of handcuffs. |
-| `Cuffs` | `Cuffs.cs` | Handcuffs, on your own wrists: before you or behind your back, where you've set them. |
 | `DangleWindow` | `Dangle.cs` | Window for toggling loose limbs, choosing the dangle physics style, and adjusting per-part limpness. |
 | `FaceCaptureWindow` | `FaceCapture.cs` | Dev window for cycling held face poses on your character and logging captured face deltas. |
 | `FetchBubble` | `FetchBubble.cs` | On the screen: the bubble that says props are being downloaded, with the one that's coming in it. |
@@ -1738,7 +1751,6 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `UiTidy` | `UiTidy.cs` | Something threw half way through drawing: what it had open is shut, what it had pushed is taken back. |
 | `UndressControls` | `Undress.cs` | Handles the undress key, redress command, and synced undress requests and refusals between pairs. |
 | `WalkSync` | `LeadSwap.cs` and others | Serializes and parses follow-target and leading-walk state packets exchanged between paired players. |
-| `WareProps` | `Cuffs.cs` | What the props ask of a candle, a plate, a tray: what a click on one that stands there does. |
 
 ## 6 Plugin
 
