@@ -545,7 +545,6 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `Target` | `Target.cs` | A part's circle this frame. |
 | `TitsData` | `TitsData.cs` | Stores reference upper-body bone rotations and cleavage alignment offsets for breast-holding DPS poses. |
 | `Unseen` | `Unseen.cs` | Who's too far from the camera, or off the screen, to be worth posing. |
-| `UpperBody` | `UpperBody.cs` | Where somebody's shoulders, neck and hips are just now (the world's), which way they face and lean; how big they are. |
 | `WornLooks` | `WornLooks.cs` | What everybody's drawn with. |
 
 ## 4 Features
@@ -1198,6 +1197,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `Bellies` | `BellyFill.cs` | Come in your butthole: your belly swells with it - a bit more each time, up to full - and stays that way till you push it out (the heart's Push out) ... |
 | `BodyAims` | `BodyView.cs` | Reads and describes DPS hole aim targets and measured spot offsets for the body view overlay. |
 | `BodyProjection` | `BodyView.cs` | APE's body, its measurements and the triangles to draw, farthest first. |
+| `BoneBlend` | `BoneBlend.cs` | From one way a body is to another with every bone as long as it is: each turned on what it hangs on. |
 | `BorrowedCamera` | `BorrowedCamera.cs` | The game's camera while one of the games turns it its own way, and what it was before: put back as it's done with. |
 | `BoxedGlass` | `BoxedGlass.cs` | A bottle that's a box with rounded corners up to its shoulders and round at its neck: its profile's radius is half its narrow side ... |
 | `Breath` | `Breath.cs` | How much breath is left in you while your throat's squeezed, and what that does to your screen. |
@@ -1283,9 +1283,11 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `LegPose` | `LegHandle.cs` | A leg as it's been put: the foot off where it'd stand (the way they face; of a body that size, metres), turned out, toes down (degrees), the knee swung round (radians, outward). |
 | `LentSetting` | `LentSetting.cs` | One of the game's own settings, on something else while there's a reason, and put back once there's none. |
 | `LetGoOfAll` | `LetGoOfAll.cs` | Everything let go of at once: the let go key, /slappy stop, STOP ALL, turned off, logged out. |
+| `LieLife` | `LieLife.cs` | What there always is in somebody who lies about: they breathe, look round, shift a leg, wag a foot. |
 | `LineUps` | `LineUp.cs` | You put where the two meet, before a DPS: what's asked of SimpleHeels, both held still meanwhile, and your nudge on top. |
 | `LookMaterials` | `LookMaterials.cs` | What a look is made of: how each skin shines as it comes, its material (.mtrl) and the pictures of a liquid, byte by byte. |
 | `LooseChains` | `LooseChains.cs` | Ears, tails and hair: their bones aren't in the body's own skeleton but in the extra ones the game attaches (the face's skeleton holds the ears, the tail its own ... |
+| `LoungeSpots` | `LoungeSpots.cs` | Where somebody gets on a lounger, a mattress, a ring: at which edge they sit down first, where they stand for that. |
 | `MeasuredSpots` | `MeasuredSpots.cs` | What goes by a measured body (MeasuredBodies): the spots left as they come, the plug. |
 | `MeasuredTips` | `MeasuredTips.cs` | The end of a shaft on a measured body: left as it comes, the cum and the drip start there. |
 | `MeasuredTurns` | `MeasuredTurns.cs` | Whose bodies are measured before the others': the ones you have hold of, and whoever a shot could land on. |
@@ -1377,6 +1379,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `Undressing` | `Undress.cs` | Undressing: with a hand on someone (or yourself), the undress key takes off what's worn where the hand placed last is - head, top, gloves, legs or shoes ... |
 | `VoiceTakes` | `VoiceTakes.cs` | The moans (and the mouth's sounds): each voice one .ogg in the dll (Sounds/\<voice\>.ogg), every take in it one after another - where each starts and how long it is (samples ... |
 | `Voices` | `Voices.cs` | Each actor has one voice. |
+| `WadeSteps` | `WadeSteps.cs` | The steps of whoever walks about in a pool: the game has them on the ground under it, so it's told there's shallow water there, as wherever it has some. |
 | `WalkOrder` | `Walker.cs` | Movement command specifying target position, facing, pace, and leash or carry lock flags for Walker. |
 | `WalkPace` | `Walker.cs` | While a click or grab takes over from following, leave the toggle as it was. |
 | `Walker` | `Walker.cs` and others | Hooks game movement input to steer, jump, click-to-move, or lock the player while following, leashed, or carried. |
@@ -1467,6 +1470,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | Class | File | What it is for |
 |---|---|---|
 | `Game` | `Game.cs` | A game: what it's played at, and the rest of the plugin under short names. |
+| `GameEffects` | `GameEffects.cs` | The game's own effects, at a spot in the world: the splash of somebody who jumps in, the rings round a swimmer. |
 | `GameHub` | `GameHub.cs` | All the games, for one another and for the rest of the plugin: what each step of the frame does for them, what the cameras, the walking and the bodies ask, what pairs are told. |
 | `GamePanels` | `GamePanels.cs` | Draws the games' panels, their texts, key badges and hints. |
 | `GameParts` | `Game.cs` | What the games ask of the rest of the plugin. |
@@ -1545,6 +1549,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `PoolNear` | `PoolNear.cs` | The cue as it's aimed, told right away between those who are close to the table. |
 | `PoolPlace` | `PoolPlace.cs` | Where a pool table of yours stands, and how big it is there: on the floor, on something, or in the place of a house's own billiard table. |
 | `PoolProps` | `PoolProps.cs` | What the props ask of a pool table. |
+| `PoolSide` | `PoolSide.cs` | Whoever's sat on a pool's side with their legs in the water: by the game's own way of sitting, with whatever emote they do there, as on any other seat. |
 | `PoolStance` | `PoolStance.cs` | Where one stands for a shot, how the cue lies then, and the stroke. |
 | `PoolTables` | `PoolTables.cs` | The pool tables: who's at one, the shots, the balls as they roll. |
 | `PoolWalk` | `PoolWalk.cs` | Your way round a pool table, to where the next shot's played from. |
@@ -1653,6 +1658,15 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `StateText` | `StateText.cs` | What the writers of your state (StateOut.cs) have in common: put straight into its text, as it's all written some 30 times a second. |
 | `StateTrim` | `StateTrim.cs` | Your state, still too long with all left out of it that a pair keeps as it was (StateOut.cs): what goes then, so that your no and your letting go arrive whatever else is going on. |
 
+### Swim
+
+| Class | File | What it is for |
+|---|---|---|
+| `FloatProps` | `SwimProps.cs` | ...and of what floats in one. |
+| `SwimBodies` | `SwimBodies.cs` | Whoever's in a pool, as they're drawn: swimming, treading water, on their back, sat on its side, on their way over it. |
+| `SwimLoops` | `SwimLoops.cs` | The game's own swimming, for whoever's in a pool of ours: it plays it on them as in any water, by how fast they go and which way. |
+| `SwimProps` | `SwimProps.cs` | What the props ask of a swimming pool. |
+
 ### Sync
 
 | Class | File | What it is for |
@@ -1691,8 +1705,6 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `AroundHud` | `AroundHud.cs` | What there's to do about what has all of you, at the top of the screen for as long as it does: off a ride, up from a seat, out of handcuffs. |
 | `BallKeys` | `BallKeys.cs` | The little panel with the keys while a ball or a dart is aimed. |
 | `BalloonProps` | `PartyBalloons.cs` | What the props ask of a balloon on a string. |
-| `BlanketProps` | `Blankets.cs` | What the props ask of a blanket. |
-| `Blankets` | `Blankets.cs` | A blanket round your shoulders, and round whoever sits right beside you; or spread on the ground. |
 | `BodyCommands` | `BodyCommands.cs` | What's typed about your body: hard or soft, cum and what else runs, how full your belly is. |
 | `BodyView` | `BodyView.cs` | /slappy test body: a character's body as APE reads it, drawn over the game in colours (again, or its window closed: off) - to see that the surface sits on the drawn body ... |
 | `CageWindow` | `Cages.cs` | "Setup cages": gear pieces picked as cages - and each one's hole and drip point. |
@@ -1718,7 +1730,6 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `Fireworks` | `Fireworks.cs` | Fireworks and sparklers in the game: every spark drawn on the card (Aftertouch's FireRenderer), their light on what's round them, their smoke ... |
 | `FitWindow` | `FitWindow.cs` | As wide as the other windows, as high as what's in it. |
 | `Flames` | `Flames.cs` | Candles that burn: a small flame on each wick, never quite still, and the light round it. |
-| `FloatProps` | `SwimProps.cs` | ...and of what floats in one. |
 | `FrameStart` | `FrameStart.cs` | What a frame of the windows begins with: the mouse, the screen, the keys. |
 | `GardenActs` | `GardenActs.cs` | A log thrown on a fire, water poured on hot stones: done here at once, and on every pair's screen as they hear of it. |
 | `GposeActors` | `GposeActors.cs` | Reads and updates per-actor DPS hole settings, measured offsets, and crouch levels for GPose and IPC scenes. |
@@ -1774,8 +1785,6 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `StringLights` | `StringLights.cs` | Bulbs on a string between two poles: on, off, by turns; the glow round each, the light they throw. |
 | `StringProps` | `StringLights.cs` | What the props ask of them. |
 | `SupportSettings` | `SupportSettings.cs` | Which settings may be told in the support log and its export. |
-| `SwimBodies` | `SwimBodies.cs` | Whoever's in a pool, as they're drawn: swimming, treading water, on their back, sat on its side, on their way over it. |
-| `SwimProps` | `SwimProps.cs` | What the props ask of a swimming pool. |
 | `Swimmers` | `Swimmers.cs` | Who's in a pool, and what they do there. |
 | `SwitchCommands` | `SwitchCommands.cs` | What's typed to turn the plugin, its log and the dev's tools on and off. |
 | `TableSizing` | `TableSizing.cs` | How big a card table, a wheel or a board of yours is: set in its menu, and the next one's as big. |
