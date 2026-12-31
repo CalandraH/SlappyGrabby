@@ -228,7 +228,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `CrashNote` | `CrashNote.cs` | What of ours was running when the game went down, kept two ways, both always on and both only on this PC. |
 | `DevKey` | `DevWindow.cs` | Whether the dev key's in, and what goes by it. |
 | `DpsHole` | `Dps.cs` | One of your character's three spots (DPS): where it is and which way in - against the bone it's on (the pelvis, or the head for the mouth), so it moves with you. |
-| `DpsPreset` | `DpsPresets.cs` | A saved DPS setup: its settings (as text) and, made in GPose, who gives into whose spot there (by name). |
+| `DpsPreset` | `DpsPresets.cs` | A saved DPS setup: its settings (as text) and, made in GPose, who gives into whose spot there. |
 | `DpsPresetPair` | `DpsPresets.cs` | Serializable giver, receiver, spot, and action kind saved as part of a GPose DPS preset. |
 | `DrawnModel` | `DrawnModel.cs` | A model of the game's as it's drawn, whoever's it is: a character's, a loose weapon's. |
 | `FaceMath` | `FaceMath.cs` | A face against the one a shape was made on: how it's turned, how big it is, and whether its left and right are the other way round. |
@@ -249,6 +249,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `HolePreset` | `HolePresets.cs` | A saved set of spots (Configure Holes): pussy, butthole, mouth - as set up. |
 | `HonorificStat` | `HonorificTitle.cs` | One stat as an Honorific title (Settings.HonorificStats, by the stat): whether it's shown, and what it says then (none: as it comes). |
 | `HookOriginal` | `HookOriginal.cs` | The game's own function behind a hook of ours, for one another thread keeps calling. |
+| `IOwnedPreset` | `PresetMemory.cs` | A saved preset that's tied to whoever had it on. |
 | `IdleFacePreset` | `IdleFace.cs` | A saved idle face (Face window: Save) - the expression or two, the blend, the tongue and drool. |
 | `IpcGates` | `IpcGates.cs` | What other plugins can call: each gate registered here, and taken back with us. |
 | `IpcObjects` | `Ipc.cs` | Translates between Dalamud object table indices and native actor addresses for IPC calls. |
@@ -560,11 +561,11 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `ActorLook` | `ActorLooks.cs` | Staged state of an appearance being loaded and applied to a spawned actor via Penumbra, Glamourer, and Customize+. |
 | `ActorLooks` | `ActorLooks.cs` | What an actor is drawn with that isn't yours: a look put on it, made sure of, given again once another plugin has started again, and taken off it. |
 | `ActorNameCollections` | `ActorNameCollections.cs` | The Penumbra collections assigned to actor presets' names: each written down when assigned, and taken back when its actor goes. |
-| `ActorOne` | `Actors.cs` | State, offsets, look, and hands for one client-side spawned actor in the Actors panel. |
+| `ActorOne` | `Actors.cs` | State, offsets, look, and hands for one client-side spawned actor in the actors' table. |
 | `ActorPenumbra` | `ActorPlugins.cs` | Penumbra: which files somebody's drawn with. |
 | `ActorPlugin` | `ActorPlugins.cs` | Another plugin, as somebody who asks it things knows it: that it fails is said once, and then not till it has started again. |
 | `ActorPresets` | `ActorPresets.cs` | The actor presets: yours, kept in the settings, those of Plappy and Instant Edit, and what one can be made of. |
-| `Actors` | `Actors.cs` | Actors of your own (the DPS window's pink tab): characters beside you, on your screen only - each a clone of you, or a look somebody saved to an MCDF file ... |
+| `Actors` | `Actors.cs` | Actors of your own (the DPS window's actors' table): characters beside you, on your screen only - each a clone of you, or a look somebody saved to an MCDF file ... |
 | `McdfLook` | `ActorLooks.cs` | A look read from an MCDF file: what it wears and its body (Glamourer's own text), its sizes (a Customize+ profile), its mods' manipulations (Penumbra's own text) ... |
 | `McdfReader` | `ActorLooks.cs` | Reading MCDF files - the files character sync plugins save a character's look into. |
 
@@ -627,7 +628,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `DpsSpeeds` | `DpsSpeed.cs` | How fast every DPS on your screen goes, and each animation's own speed under it. |
 | `DpsSpots` | `Dps.cs` | Display names, hand constants, and settings accessors for the six DPS interaction spots. |
 | `GposeActions` | `Dps.cs` | GPose's "Action" list (the DPS window there): besides a shaft in a spot - a hand's stroke, a hand fingering her pussy or the butthole (which, said outright ... |
-| `PosedDps` | `Dps.cs` | GPose: givers and receivers picked by hand (the DPS tab) - any number of givers on a receiver, a giver a receiver too; each giver's one shaft goes to one place |
+| `PosedDps` | `Dps.cs` | GPose: givers and receivers picked by hand (the DPS window's actors' table) - any number of givers on a receiver, a giver a receiver too; each giver's one shaft goes to one place |
 | `PropShaft` | `DpsProp.cs` | The toy's shaft, for your hands to hold: the stand-in it's on, its joints and tip (world) and how thick. |
 | `RestingHands` | `DpsRestHands.cs` | Your free hands resting on the one you're in a DPS with (Settings.DpsRestHands): on their hips, thighs, butt or breasts as APE measured them ... |
 | `ShaftNotes` | `DpsBend.cs` | What a shaft in someone tells the rest: the jiggle and its sounds, the opening round it, the mouth. |
@@ -1102,6 +1103,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `SceneMoves` | `SceneMoves.cs` | The movements that have a class of their own: which of them something is, and what moves on it. |
 | `ScenePeels` | `ScenePeels.cs` | What is peeled before it is eaten (a banana): the other hand takes it by its stalk and pulls its strips down, two and two. |
 | `ScenePhones` | `ScenePhones.cs` | A phone in the hand: looked at, tapped, scrolled, held to the ear and talked into. |
+| `SceneRoles` | `SceneRoles.cs` | Who gives and who receives in the actors' table: what each had last, else guessed off their body. |
 | `SceneSays` | `SceneSays.cs` | What the prop scene tells of each moment: what is heard, which hand is wanted where. |
 
 ### Seat
@@ -1187,7 +1189,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | Class | File | What it is for |
 |---|---|---|
 | `ActionWatch` | `ActionWatch.cs` | Who does what with whom, told when it begins and when it's over. |
-| `ActorSettings` | `GposeProfiles.cs` | GPose: each actor there its own DPS settings - picked at the top of the DPS settings window ("Editing: You / ..."), each starting as a copy of yours. |
+| `ActorSettings` | `GposeProfiles.cs` | GPose: each actor there its own DPS settings - picked in the DPS window's actors' table, by targeting them or in Configure Holes ("Editing"), each starting as a copy of yours. |
 | `ArmsAhead` | `ArmsAhead.cs` | What the arms (Arms, ArmHold.cs) need before their frame: whose bodies to have ready, and the hands that will move later in it. |
 | `ArmsTaken` | `ArmsTaken.cs` | What else has hold of somebody's arms and back: what the arms (Arms, ArmHold.cs) don't know themselves and are told (ArmNeeds). |
 | `AutoPairs` | `AutoPair.cs` | Auto pairs: people around you that another sync plugin (Lightless, Snowcloak, PlayerSync / Mare) syncs you with - a direct pair or a syncshell, either ... |
@@ -1326,6 +1328,9 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `PoseRecorder` | `PoseRecord.cs` | One recording: made by the command, done with itself after 60 frames. |
 | `PotBail` | `PotBail.cs` | A pot's bail: up while it's carried by it, over to the side once the pot's put down. |
 | `PovHead` | `PovHead.cs` | POV (General tab): in first person your own head - hair, face, hat and all - shrunk and moved down into the neck, on your screen only, so a first-person body view ... |
+| `PresetKeys` | `PresetKeys.cs` | Who a DPS or hole preset is tied to: an identity that stays the same however the lists name or number them. |
+| `PresetMemories` | `PresetMemories.cs` | What's remembered of presets: whom they're tied to, and a memory of them for each kind, DPS and holes. |
+| `PresetMemory` | `PresetMemory.cs` | One kind of preset (DPS or holes): whom each is tied to, which each one has on, and which each had last. |
 | `Press` | `Press.cs` | Tracks an active mouse press for grabbing, sliding on skin, group mirroring, or approaching a target. |
 | `RagAround` | `RagAround.cs` | The world a limp body or a loose prop falls on: the game's own collision, the triangles of it near a place. |
 | `RagWorld` | `RagWorld.cs` | What's round a limp body or a prop: the triangles of the world near it, sorted into squares, so each round bit only looks at a few. |
@@ -1400,6 +1405,15 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 
 ## 5 Edges
 
+### Actor
+
+| Class | File | What it is for |
+|---|---|---|
+| `ActorPresetsWindow` | `ActorPresetsWindow.cs` | The actor presets as the player sees them: in the spawn menu, and in a window where they're edited. |
+| `ActorRowControls` | `ActorRowControls.cs` | What's in the card under an opened row of the actors' table, for an actor of your own: what it does, where it stands, its removal. |
+| `ActorSpawnMenu` | `ActorSpawnMenu.cs` | What a new actor can be made from, as a menu - and the window that picks its MCDF file. |
+| `ActorStrip` | `ActorStrip.cs` | The table of actors at the top of the DPS window: who's here, their presets, their parts in a scene, and whom to edit or target. |
+
 ### Board
 
 | Class | File | What it is for |
@@ -1462,7 +1476,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `DpsPanel` | `DpsPanel.cs` | Draws the DPS window body showing active interactions, give/receive role toggles, and settings sections. |
 | `DpsPick` | `DpsPick.cs` | Clicking a spot on a body, and showing where it is and which way in. |
 | `DpsPresets` | `DpsPresets.cs` | DPS presets (the DPS window, above its dropdowns): every DPS setting saved under a name - and in GPose who's posed into whom - loaded again (in GPose ... |
-| `DpsProfiles` | `DpsWindows.cs` | Lets the DPS window switch between editing your own settings and an individual GPose or local actor's. |
+| `DpsProfiles` | `DpsWindows.cs` | Configure Holes' "Editing" list: whose DPS settings and spots are shown, yours or an actor's. |
 | `DpsReset` | `DpsReset.cs` | The DPS settings' reset buttons: a small reload arrow after a slider or a dropdown (that one back to as it comes), and Reset on each dropdown's bar (everything in it). |
 | `DpsSoundRows` | `DpsSoundRows.cs` | The DPS settings' Sounds: the rows of the DPS's own sounds and of your voice. |
 | `DpsSync` | `DpsSync.cs` | Which spots and links a pair sees, including what was refused and what's still being asked. |
@@ -1509,7 +1523,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 |---|---|---|
 | `DpsDropdowns` | `OptionsWindow.cs` | Draws collapsible DPS settings headers with active-state highlighting, search filtering, and section resets. |
 | `DpsPages` | `OptionsWindow.cs` | Renders the collapsible DPS configuration sections and tracks which ones are currently active. |
-| `DpsPosePage` | `OptionsWindow.cs` | Draws the GPose giver, receiver, and action picker for staging posed DPS and pair interactions. |
+| `DpsPosePage` | `OptionsWindow.cs` | Where posing a scene is found in GPose - the DPS window's actors' table - with the climax heart beside it. |
 | `DpsShaftPage` | `OptionsWindow.cs` | Draws penis, ball physics, tip opening, and chastity cage settings in the DPS options. |
 | `DpsSpotPage` | `OptionsWindow.cs` | Draws pussy, anus, and oral hole offset sliders and test toy controls in the DPS options. |
 | `FaceRows` | `OptionsWindow.cs` | Draws the DPS facial expression toggles, style pickers, tongue angles, and drool spot pickers. |
@@ -1703,8 +1717,6 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 
 | Class | File | What it is for |
 |---|---|---|
-| `ActorPresetsWindow` | `ActorPresetsWindow.cs` | The actor presets as the player sees them: in the spawn menu, and in a window where they're edited. |
-| `ActorsPanel` | `ActorsPanel.cs` | Slide-out drawer on the DPS window for spawning, targeting, offsetting, and posing local actors. |
 | `Around` | `Around.cs` | What stands about that isn't a game, but takes more of somebody than a hand: to ride, to sit on, to cook at. |
 | `AroundHud` | `AroundHud.cs` | What there's to do about what has all of you, at the top of the screen for as long as it does: off a ride, up from a seat, out of handcuffs. |
 | `BallKeys` | `BallKeys.cs` | The little panel with the keys while a ball or a dart is aimed. |
