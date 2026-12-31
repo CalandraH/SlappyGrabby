@@ -356,7 +356,9 @@ What is used without being played is made by `Around`, a part of `GameHub`. Each
 | Class | File | What |
 |---|---|---|
 | `Rides`, `RideBodies` | the file of that name | Who rides what, and their bones on it. `RideMotion` leans, rolls and jumps by speed alone, `RidePose` has the body for it: nothing in either knows the game. |
-| `Seats`, `SeatBodies`, `SitPoses` | the file of that name | Hot tub, got into from in front. The ways of sitting are the game's own, for the card tables and boards too (`Settings.RpSitPose`). |
+| `Seats`, `SeatBodies`, `SitPoses` | the file of that name | A hot tub: who sits on which place of it, in the water, up on its rim or on somebody's lap (`SeatWay`). The ways of sitting are the game's own, for the card tables and boards too (`Settings.RpSitPose`). `SeatSaid` is what pairs are told: an older version reads the first three numbers of it and has them down on that place. |
+| `SeatSpots`, `SeatMotion`, `SeatPanel` | the file of that name | Where somebody of that size goes, with a cushion under them if the water would be over their shoulders (bones 4 to 9 of the tub), their arms along its rim. `SeatMotion` keeps the hips and legs as they sat while the game plays an emote, and has the head follow whom they've picked. What a heels plugin moves them by after they've sat down moves all of them; what it had for the shoes doesn't. |
+| `DryHands` | `DryHands.cs` | In a tub nothing that's held goes under water. `Held` is told anew only when it's another by a good bit: worked out every frame it went along with each breath, and the arm was solved over and over in the middle of a puff. `Work` lifts what the scene does with both hands, pouring, cutting. |
 | `Trays` | `source/Trays.cs` | What stands on which tray, on which place. |
 | `Grills`, `Laptops`, `Cuffs` | the file of that name | A grill is kept by whoever put it up, others' clicks go to them. Handcuffs are only ever one's own. |
 | `Dining` | `source/Dining.cs` | What takes both hands: eaten with a fork, ladled out of a pot, turned with a spatula. The props know it as `IDining`. |

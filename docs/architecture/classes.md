@@ -282,6 +282,9 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `Retry` | `Retry.cs` | Something that failed: left alone for a while, then tried again - twice as long after each time in a row, up to the longest, never for good. |
 | `RouletteRules` | `RouletteRules.cs` | What may be bet at a roulette table, and what a number pays. |
 | `ScreenProjection` | `ScreenProjection.cs` | use the same camera and viewport as Dalamud, sampled once for a batch of points |
+| `SeatNudge` | `SeatSpots.cs` | What somebody has moved themselves by on their seat: to their left, up, ahead (metres), round (radians). |
+| `SeatSaid` | `SeatSaid.cs` | What pairs are told of somebody who sits: on what, on which place of it, how. |
+| `SeatWay` | `SeatSpots.cs` | How somebody's on a seat. |
 | `Services` | `Services.cs` | Dalamud makes one with Create\<T\> to fill the static properties. |
 | `Settings` | `Settings.cs` | Persisted plugin configuration holding feature toggles, keybinds, consent defaults, sync, RP props, and DPS settings. |
 | `SettingsStore` | `SettingsStore.cs` | Your settings, and when they're written: a second after the last change (ten after the first, if they go on changing), made into text on the game's thread, written off it. |
@@ -517,7 +520,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `PosedBones` | `PosedBones.cs` | A bone posed over what the game has there, each frame anew: a mouth, a throat, a hole, the clit. |
 | `RestBones` | `WholeBody.cs` | A skeleton as it's made: each bone's name, what it hangs on, where it is at rest (its model's metres). |
 | `ShaftWear` | `PenisSoftEve.cs` | Caches per-character skin-read flags recording whether an actor wears Eve's shaft mesh or a bulge bone. |
-| `SitHand` | `SitPose.cs` | Where a hand rests while somebody sits: under its palm; which way its fingers lie, which way is up there; its elbow over that (on a rim), not hanging down behind. |
+| `SitHand` | `SitPose.cs` | Where a hand rests while somebody sits: under its palm; which way its fingers lie, which way is up there; its elbow over that (on a rim), not hanging down behind; or right there. |
 | `SitPose` | `SitPose.cs` | Somebody on a seat: every bone of them. |
 | `SkinRaces` | `RaceDeformer.cs` | APE shapes the drawn skin. |
 | `SoftProfile` | `SoftSpacing.cs` | Your own Customize+ profile: how far it moves each of the shaft's bones. |
@@ -1201,6 +1204,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `DrinkColour` | `DrinkColour.cs` and others | A drink's colour changed on the glass that's there, as it's poured into: its materials' table of colours made anew, the way Penumbra's material editor shows a change. |
 | `Drool` | `Drool.cs` and others | The existing model reserves slots 4 and 5 for Thin film. |
 | `DroolPicking` | `DroolPick.cs` | What the phone's lists ask of picking the spot a face drools from. |
+| `DryHands` | `DryHands.cs` | Keeps what somebody in a tub has in their hands out of the water: where they hold it, and while they do something with it. |
 | `DuoRules` | `DuoRules.cs` | Packet parsing, clock synchronization, durations, tie-breaking, and outcomes for synced duo emotes. |
 | `EarsDll` | `Ears/EarsDll.cs` | Loading can outlast the wait for background work. |
 | `ElbowPulls` | `ElbowPulls.cs` | An elbow, or a spot on the forearm, dragged with the mouse: round the line from the shoulder to the hand. |
@@ -1294,6 +1298,9 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `Reactions` | `React.cs` | The whole body taking a DPS impact, along with the jiggle: the hips jolt the way they're pushed (round the point between the hip joints - the legs and feet stay where they are ... |
 | `RecordedSounds` | `RecordedSounds.cs` | The DPS's own sounds as they were recorded: each one .ogg in the dll with all its takes one after another, and a list beside it saying where each starts and how long it is ... |
 | `RefusedBy` | `RefusedBy.cs` | Whose something somebody has turned off - "\*": everyone's but those allowed. |
+| `SeatMotion` | `SeatMotion.cs` | What goes on with somebody who sits, from frame to frame: an emote from the hips up over the way they sit, their eyes on whoever they've picked. |
+| `SeatPlace` | `SeatSpots.cs` | Where somebody sits, in the seat's own metres: the point under their hips, which way they look (round its middle), what's under their feet, how high the cushion under them is ... |
+| `SeatSpots` | `SeatSpots.cs` | Works out where on a chair or in a tub somebody of that size goes. |
 | `ShaftAfter` | `ShaftAfter.cs` | What's done to a shaft's joints after us - Customize+ and the like - learnt from how they're drawn against how we left them ... |
 | `SharedClimax` | `SharedClimax.cs` | The climax sequence of a DPS (TimelineSequence.cs) is played by everyone in it, as their animations go together - but it's the climax of whoever pressed their heart ... |
 | `Shatter` | `Shatter.cs` | Glass in pieces: its own model, cut up beforehand (bits.py), every piece on a bone of its own. |
@@ -1575,6 +1582,15 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `RideSounds` | `RideSounds.cs` | What a ride is heard of: rolling, a push with the foot, a jump, the landing, a bicycle's freewheel. |
 | `Rides` | `Rides.cs` | Who rides what: getting on, getting off, what pairs are told of it. |
 
+### Seat
+
+| Class | File | What it is for |
+|---|---|---|
+| `SeatBodies` | `SeatBodies.cs` | Whoever's sat on a chair, in a tub, as they're drawn: on their place on it. |
+| `SeatPanel` | `SeatPanel.cs` | A small window to move yourself about on what you sit on. |
+| `SeatProps` | `SeatProps.cs` | What the props ask of a chair, a hot tub. |
+| `Seats` | `Seats.cs` | What there is to sit on, a garden chair, a hot tub: who sits where on it, getting up, what pairs are told. |
+
 ### Settings
 
 | Class | File | What it is for |
@@ -1693,9 +1709,6 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `PairList` | `AutoPair.cs` and others | Loads and saves per-character sync keys, direct pair lists, trusted codes, and auto-pair preferences. |
 | `PerfWindowView` | `PerfWindow.cs` | /slappy perf: the last few hundred frames as bars - ours in colour at the bottom, the rest grey, spikes in the colour of what they came from - and the last spikes said in words. |
 | `PluginTip` | `PluginTip.cs` | Keep the styling local to the tooltip, including tooltips opened from disabled controls. |
-| `SeatBodies` | `SeatBodies.cs` | Whoever's sat on a chair, in a tub, as they're drawn: on their place on it. |
-| `SeatProps` | `SeatProps.cs` | What the props ask of a chair, a hot tub. |
-| `Seats` | `Seats.cs` | What there is to sit on, a garden chair, a hot tub: who sits where on it, getting up, what pairs are told. |
 | `ServerInfoBar` | `ServerInfoBar.cs` | The game's server info bar (top right): how many pairs are near you - an X while sync isn't connected or the plugin's off. |
 | `ShaftTipPick` | `PenisTipPick.cs` | Handles interactive mouse picking of a character's shaft tip vertex and draws its preview marker while settings are open. |
 | `SharpFonts` | `SharpFonts.cs` | Sharp text at any window size. |
