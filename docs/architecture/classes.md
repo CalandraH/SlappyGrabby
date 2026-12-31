@@ -1798,8 +1798,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `ToySettings` | `Toys.cs` | Draws the Settings window's Devices tab for Intiface Central connection, device routing, and panic-stop controls. |
 | `ToyboxWindow` | `ToyWindow.cs` | The Toys window: a hand and what's in it, the toys, then the picked one's look and how it moves - laid out as Signs and Face are. |
 | `Trays` | `Trays.cs` | What stands on a tray, a plate: each on its place, along with it wherever it's carried. |
-| `TubFoam` | `TubLook.cs` | The foam in a tub: comes up when it's asked for, sinks away again; a bubble goes up out of it now and then. |
-| `TubLook` | `TubLook.cs` | How a tub's set (Prop.Pose): a table in the middle, how much foam. |
+| `TubLook` | `TubLook.cs` | How a tub's set (Prop.Pose): a table in the middle, or none. |
 | `TuningRows` | `TuningWindow.cs` | Shared slider helper with Ctrl-click value entry tooltips for the physics tuning window. |
 | `TuningWindow` | `TuningWindow.cs` | Tuning: every number of every part, live. |
 | `UiTidy` | `UiTidy.cs` | Something threw half way through drawing: what it had open is shut, what it had pushed is taken back. |
