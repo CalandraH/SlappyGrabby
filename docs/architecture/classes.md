@@ -354,6 +354,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `GhostSkinPose` | `HandPreviewSkin.cs` | Pairs a static GPU ghost mesh with the posed bone transform matrices for one render frame. |
 | `GhostSkinVertex` | `HandPreviewSkin.cs` | A point of the ghost: one of the mesh's, or part way (Cut) between two of them at the wrist. |
 | `GhostVertex` | `HandPreview.cs` | One posed vertex position and alpha opacity in a world-space ghost hand mesh. |
+| `HandAxes` | `HandAxes.cs` | A hand as its shapes are told: along the fingers, out of the palm, to the thumb's side, a palm's length each. |
 | `HandDemo` | `HandDemo.cs` | /slappy hand demo (dev): a small window to try other ways of placing a hand that rests on the skin, side by side with the usual one - how the skin under the mouse is picked ... |
 | `HandPreviewMeshes` | `HandPreview.cs` | Only the bone update writes a mesh. |
 | `HandPreviewRequest` | `HandPreview.cs` | Hover target, contact point, and preferred hand side requesting a ghost hand preview solve. |
@@ -1096,7 +1097,7 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 
 | Class | File | What it is for |
 |---|---|---|
-| `SeatEmotes` | `SeatEmotes.cs` | Lets somebody who's held in a way of sitting do an emote: the game puts the loop they're held in over any other animation, a frame after that's begun. |
+| `SeatEmotes` | `SeatEmotes.cs` | Lets somebody who's held in a way of sitting do an emote. |
 | `SeatMotion` | `SeatMotion.cs` | What goes on with somebody who sits, from frame to frame: an emote from the hips up over the way they sit, their eyes on whoever they've picked. |
 | `SeatPlace` | `SeatSpots.cs` | Where somebody sits, in the seat's own metres: the point under their hips, which way they look (round its middle), what's under their feet, how high the cushion under them is ... |
 | `SeatSpots` | `SeatSpots.cs` | Works out where on a chair or in a tub somebody of that size goes. |
@@ -1218,7 +1219,9 @@ A class names only what is in its own layer or in a lower one. Within a layer th
 | `DuoRules` | `DuoRules.cs` | Packet parsing, clock synchronization, durations, tie-breaking, and outcomes for synced duo emotes. |
 | `EarsDll` | `Ears/EarsDll.cs` | Loading can outlast the wait for background work. |
 | `ElbowPulls` | `ElbowPulls.cs` | An elbow, or a spot on the forearm, dragged with the mouse: round the line from the shoulder to the hand. |
+| `EmoteLoop` | `EmoteLoop.cs` | What an emote plays with all of the body, and whether it goes on till they do something else (a dance) or is over by itself (a wave). |
 | `EmoteRecorder` | `EmoteRecord.cs` | /slappy emote record (dev): how far each of your bones turns in the game's own animations - emotes, dances, combat, sitting - noted while it's on ... |
+| `EmoteRun` | `EmoteLoop.cs` | An emote somebody who's sat is doing: till when. |
 | `FacePick` | `WornFace.cs` | A line of the face lists: a saved one, or one of the expressions (0: none). |
 | `FireState` | `FireState.cs` | What a firework or a sparkler is set to do, and what it's at. |
 | `FloorDebug` | `FloorDebug.cs` | /slappy test floor: what you're standing on, as the cum sees it - drawn round you while it's on (again: off). |
