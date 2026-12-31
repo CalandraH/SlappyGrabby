@@ -207,6 +207,10 @@ An arm search takes milliseconds, and frames have none to spare. So an arm on me
 
 `ArmsAhead.UpdateArmBody` runs every frame on the UI side and gets ready what the search needs before the first reach, also in GPose where there is no measured body. The bodies on measured skin (`Arms.UpdateArmBodies`) cost most of a second of background work each, so they are made only once a hand is out, or the mouse has rested on somebody for a quarter of a second with the grab key held, and never with hands switched off. A hand taken before they are there goes the plain way; a hand DPS waits for them.
 
+The hand queue merges requests for the same actor in first-request order, keeping any request for skin. It feeds the skin queue even while the arm builder is busy. Hover has one replaceable slot. A hand with a surface ready but no current scene preempts work for hover alone. A hand on that same actor keeps the running job. Both queues share one arm builder.
+
+Building a body can take a second. APE keeps the last dozen it built: the same skin read anew (a redraw, clothes put back) costs a few milliseconds. `Arms.ArmFewCores` sets APE's point layout parallelism from `Background.BatchWorkers`. The arms ask for your own body only while the grab keys are held over the world, a hand is in use (including on yourself), or a partner is needed for a reach or rest. An idle redraw waits until the next such request. Other bodies are prepared for the hands or when the mouse stays on someone **while the grab keys are held**. What is made for the mouse alone is stopped when the keys go up or the mouse has gone to somebody else. A finished one is kept as long as the surface it was made of (`SkinLibrary.SurfaceIdle`, `SurfacesKept`).
+
 ## 3. Placed arms and hands
 
 A placed arm is one that is put somewhere and turned some way, with no skin to lie on: a sign, something held up, a phone, a toy.
@@ -242,7 +246,7 @@ The tables stay in the plugin: every sign's angles and spots, the grips by size,
 | `SkinCloud` | sampled skin points, rest transforms, patches, the hand's mesh and the built surface of one person |
 | `MeasuredBodies` | the parts of a measured body: openings, mouth, shafts, breasts; `MeasuredBodies.MeasuredFor` asks |
 | `SkinNow` | where any skin point is at this moment (`SkinNow.SkinPointNow`) |
-| `SkinPicker` | where on whose skin the mouse points |
+| `SkinPicker` | where on whose skin the mouse points. Mesh picking checks visibility and cursor distance before requesting a skin. |
 | `SurfaceLanding`, `SkinLanding` | how a hand lands there and stays: which surface, how deep, which way the palm lies |
 | `Contact` | the patch of skin a hand is touching, so that the fingers can close on it |
 
